@@ -1,0 +1,633 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{amsmath,amssymb,amsfonts,amsthm,bm}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+\usepackage{microtype}
+\usepackage{balance}
+
+% Theorem environments
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\newcommand{\SO}{S^{2}}
+\newcommand{\dcc}{\textsc{DC-Cov}}
+\newcommand{\sopcs}{\textsc{SO-PCS}}
+\newcommand{\sonbv}{\textsc{SO-NBV}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\one}{\mathbb{1}}
+\newcommand{\best}[1]{\textbf{#1}}
+
+\begin{document}
+
+\title{Spherical-Optimal Point-Cloud Sparsification and Distortion-Compensated Conditioning for Camera-Controllable 360$^\circ$ Video Generation}
+
+\author{Mohan Sellappa Gounder%
+\thanks{M.~S.~Gounder is with the Department of Computer Science, College of Computer Science and Information Technology, King Faisal University, Al Hofuf, Saudi Arabia (e-mail: mgounder@kfu.edu.sa).}%
+\thanks{Prepared as a reproducible theoretical and empirical study extending the persistent 3D conditioning framework of Vuong~\emph{et~al.}~\cite{vuong2026surround} (arXiv:2612.22924). Code, scene generators, GPU notebooks, and raw logs are publicly available at \url{https://github.com/mohansellappa/surround-3d-conditioning}~\cite{gounder2026repo}.}}
+
+\markboth{IEEE Transactions on Visualization and Computer Graphics (Preprint Draft)}%
+{Spherical-Optimal Point-Cloud Sparsification for 360$^\circ$ Video Generation}
+
+\maketitle
+
+\begin{abstract}
+Persistent 3D conditioning via panoramic point-cloud renders has recently enabled camera-controllable 360$^\circ$ video generation from sparse, unordered perspective images, as demonstrated by \emph{Surround}. However, this paradigm inherits three fundamental geometric bottlenecks: (i)~uniform random point-cloud subsampling suffers severe density bias under multi-view frustums and depth variation, collapsing angular coverage and camera controllability at low budgets (1--5\% of points); (ii)~unweighted equirectangular projection (ERP) coverage metrics used in conditioning gates and data filtering systematically over-weight stretched polar caps by up to $14.8\times$; and (iii)~hard quantile confidence dropping discards uniquely observed regions while still retaining noisy outliers. We address all three limitations through a unified spherical-geometric framework. Theoretically, we prove exact ERP polar bias bounds and derive a distortion-compensated coverage metric (\dcc{}), prove a strict Jensen-gap lower bound and $\Theta(\ln K)$ coupon-collector penalty for random versus equal-solid-angle stratified sampling, establish a $(1-1/e)$ submodular approximation guarantee for multi-pose trajectory coverage and active next-best-view (\sonbv{}) selection, and link spherical angular uniformity to the Cram\'er--Rao lower bound (CRLB) of 6-DoF bearing-only camera pose recovery. Algorithmically, we introduce \sopcs{}, comprising a fast $\mathcal{O}(N\log B)$ hierarchical equal-area selector (\sopcs{}-Fib), a trajectory-aware submodular selector (\sopcs{}-Multi), and a multi-pose reliability-modulated geodesic packer (\sopcs{}-Geo). Across a deterministic 8-scene architectural and outdoor 3D benchmark spanning linear, sharp-turn ($90^\circ,135^\circ$), and off-path elevation trajectories, \sopcs{}-Geo improves \dcc{} over random subsampling by $+61.5\%$ to $+81.4\%$ ($p\le 0.023$, Wilcoxon signed-rank test at 1--10\% budgets), cuts worst-case angular blind spots by up to $19.3^\circ$, achieves near-isotropic Fisher information conditioning ($\kappa\approx 1.39$--$1.45$), and under heavy depth noise and $18\%$ outliers slashes 3D error by $4.3\times$ ($2.88\,\text{m}\to 0.67\,\text{m}$) while reducing outlier contamination from $80.9\%$ to $34.9\%$ relative to unweighted spherical farthest-point sampling. Finally, \sonbv{} yields up to $2.30\times$ higher held-out \dcc{} than random view selection with $M=2$ views.
+\end{abstract}
+
+\begin{IEEEkeywords}
+360$^\circ$ video generation, persistent 3D conditioning, point-cloud sparsification, equirectangular distortion, spherical lattices, submodular optimization, next-best-view planning, Fisher information.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{I}{mmersive} novel-view synthesis (NVS) from sparse, casual captures is central to virtual reality, embodied robotics, and digital-twin authoring. Recent frameworks bridge sparse 3D reconstruction~\cite{keetha2026mapanything} and pretrained video diffusion models by rendering a reconstructed point cloud along a user-specified 6-DoF trajectory to supply explicit geometric control~\cite{yu2026viewcrafter,cao2025uni3c,chen2026anyrecon,delutio2026artifixer,yang2025matrix3d}. Pushing this paradigm to omnidirectional outputs, \emph{Surround}~\cite{vuong2026surround} demonstrates that 360$^\circ$ equirectangular renders remain persistently populated even when the virtual camera turns sharply away from the sparse input views, yielding consistent panoramas that substantially outperform narrow-field perspective baselines and Pl\"ucker-ray camera embeddings~\cite{he2025cameractrl,zhou2025seva,li2026panoworld}.
+
+Despite these advances, inspecting the conditioning pipeline of \emph{Surround}~\cite{vuong2026surround} reveals three foundational geometric flaws that limit reliability, bandwidth efficiency, and theoretical understanding:
+\begin{enumerate}
+    \item \emph{Collapse under sparse point-cloud budgets:} In \emph{Surround}'s sparsity ablation (Table~8 of~\cite{vuong2026surround}), uniform random subsampling drops Replica PSNR modestly at $10\%$ ($21.87\to 20.52\,\text{dB}$) but collapses catastrophically at $2\%$ ($13.93\,\text{dB}$) and $1\%$ ($12.85\,\text{dB}$), where camera control fails altogether. Because multi-view unprojection concentrates points inside overlapping camera frustums and on nearby surfaces, random subsampling allocates almost its entire budget redundantly while leaving wide angular voids on $\SO$.
+    \item \emph{Equirectangular distortion bias in conditioning and filtering:} \emph{Surround} computes an unweighted ERP pixel coverage fraction per patch to modulate adaptive RMSNorm conditioning gates (Supplementary~A of~\cite{vuong2026surround}) and discards training clips whose unweighted ERP coverage falls below $5\%$ (Supplementary~B). On an $H\times W$ ERP grid, however, each pixel at latitude $\phi$ subtends solid angle proportional to $\cos\phi$. Consequently, polar regions ($|\phi|\ge 60^\circ$) occupy $33.3\%$ of ERP pixels while representing only $13.4\%$ of the unit sphere ($2.49\times$ over-weighting), skewing both conditioning signals and dataset curation.
+    \item \emph{Hard confidence dropping and passive view selection:} \emph{Surround} discards the bottom $10\%$ lowest-confidence points via a fixed quantile threshold before splatting onto six cube faces. Under heavy MVS depth noise and flying-pixel outliers (recall the $+1.59$ to $+1.79\,\text{dB}$ gap between MapAnything and ground-truth depth in Table~7 of~\cite{vuong2026surround}), a fixed $10\%$ cutoff fails to reject substantial outlier contamination while simultaneously removing valid points in uniquely observed directions. Moreover, no principled method is provided to select \emph{which} $M$ unordered perspective views maximize persistent 360$^\circ$ conditioning coverage.
+\end{enumerate}
+
+In this paper, we formulate and solve \emph{spherical-optimal point-cloud sparsification}, \emph{distortion-compensated conditioning}, and \emph{active next-best-view selection} for persistent 3D-conditioned 360$^\circ$ video generation. Our framework operates purely in the 3D-to-spherical conditioning layer---requiring zero retraining of large video diffusion backbones---and serves as a drop-in upgrade for streaming bandwidth reduction, edge deployment, noisy-reconstruction robustness, and active capture planning.
+
+Our specific contributions are fourfold:
+\begin{itemize}
+    \item \textbf{Theoretical Foundations (Section~\ref{sec:theory}):} We prove exact ERP polar-cap bias bounds and introduce \dcc{} (Proposition~\ref{prop:erp_bias}); derive a strict Jensen-gap lower bound and $\Theta(\ln K)$ coupon-collector budget penalty separating uniform random sampling from equal-solid-angle stratification (Theorem~\ref{thm:jensen}); establish monotonicity, submodularity, and a $(1-1/e)$ approximation guarantee for trajectory-aggregated spherical coverage and active view selection (Theorem~\ref{thm:submodular}); and characterize the rotation-block eigenvalues of the bearing Fisher information matrix (FIM), linking angular blind spots to the Cram\'er--Rao lower bound (CRLB) on 6-DoF pose recovery (Proposition~\ref{prop:fim}).
+    \item \textbf{Algorithmic Family (Section~\ref{sec:method}):} We propose \sopcs{}, spanning three complementary trade-offs: \sopcs{}-Fib (an $\mathcal{O}(N\log B)$ coarse-to-fine equal-area hierarchical selector), \sopcs{}-Multi (a CELF lazy-greedy submodular trajectory optimizer), and \sopcs{}-Geo (a multi-pose reliability-modulated geodesic spherical packer that eliminates both grid-boundary collisions and confidence cannibalization of empty cells). We also formulate \sonbv{} for active perspective-view selection.
+    \item \textbf{Reproducible 8-Scene 3D Benchmark (Section~\ref{sec:setup}):} We build a deterministic analytical ray-casting benchmark spanning indoor, multi-room, elongated corridor, double-height atrium, L-shaped office, and outdoor urban/courtyard geometries (depth ratios $4.9\times$--$26.2\times$), complete with \emph{Surround}-aligned linear, $90^\circ$-turn, $135^\circ$-turn, and off-path elevation trajectories, heteroscedastic depth-noise models, exact cube-map-to-ERP splatting, and 6-DoF Gauss--Newton pose evaluation.
+    \item \textbf{Comprehensive Empirical Validation (Section~\ref{sec:results}):} We verify every theoretical bound numerically (agreement $<0.003$ between theory and Monte Carlo), establish statistically significant \dcc{}, void-radius, entropy, and pose-CRLB gains across budgets $0.5\%$--$50\%$ (Wilcoxon $p\le 0.023$), expose the dramatic $4.3\times$ 3D-error advantage of soft reliability gating over hard $10\%$ dropping under heavy outliers, and analyze ablations, latitude profiles, runtime scaling up to $N=400\text{k}$ points, and \sonbv{}.
+\end{itemize}
+
+\textbf{Scope and Transparency.} Because full-scale fine-tuning and inference of \emph{Surround}'s 16B-parameter Cosmos~3~Nano backbone require multi-B200/GB300 GPU clusters~\cite{vuong2026surround}, our primary 8-scene sweeps evaluate the \emph{3D-to-spherical conditioning layer} reproducibly on CPU with deterministic pull-push hole filling~\cite{gortler1996lumigraph}, complemented by a \emph{real pretrained neural GPU validation} on an NVIDIA Tesla~T4 using \texttt{stable-diffusion-v1-5/\allowbreak stable-diffusion-\allowbreak inpainting} (\texttt{fp16}) and AlexNet \emph{LPIPS} (Section~\ref{sec:exp_gpu}). We explicitly refrain from projecting unmeasured 16B \emph{Surround} scores and provide a drop-in GPU integration kit for future validation.
+
+% ===========================================================================
+\section{Related Work}
+\label{sec:related}
+
+\textbf{3D-Conditioned and 360$^\circ$ Video Generation.}
+Recent sparse-view NVS pipelines pair explicit 3D representations such as point clouds or 3D Gaussian Splatting (3DGS)~\cite{kerbl20233dgs} with video diffusion priors. Perspective methods such as \emph{ViewCrafter}~\cite{yu2026viewcrafter}, \emph{Uni3C}~\cite{cao2025uni3c}, \emph{AnyRecon}~\cite{chen2026anyrecon}, and \emph{ArtiFixer}~\cite{delutio2026artifixer} render sparse geometry along the target trajectory for tighter camera control than Pl\"ucker-ray embeddings~\cite{he2025cameractrl,zhou2025seva}. In the panoramic domain, \emph{Matrix-3D}~\cite{yang2025matrix3d} conditions on mesh/point-cloud renders starting from a single panorama, while \emph{PanoWorld}~\cite{li2026panoworld} relies on learned camera embeddings. \emph{Surround}~\cite{vuong2026surround} generalizes this paradigm to multiple unordered perspective input views, combining circularly encoded panoramic point-cloud renders with a clean view prefix and distilling a four-step causal streaming model via Self Forcing~\cite{huang2025selfforcing}. Our work directly targets the geometric conditioning bottleneck identified in \emph{Surround}'s Tables~7--8 and Supplementary~A--B.
+
+\textbf{Point-Cloud Sampling and Simplification.}
+Classical Euclidean sampling methods include uniform random subsampling, cubic voxel-grid downsampling, and Farthest Point Sampling (FPS)~\cite{eldar1997fps,qi2017pointnetpp}. Blue-noise and Poisson-disk methods such as Yuksel's sample elimination~\cite{yuksel2015sample} optimize spatial uniformity in $\R^3$ or on manifolds. Learning-based samplers such as S-NET~\cite{dovrat2019snet} and SampleNet~\cite{lang2020samplenet} train task-specific differentiable subsets for classification or reconstruction. Crucially, none of these Euclidean methods optimize \emph{multi-pose spherical solid-angle coverage} on $\SO$ or jointly suppress heteroscedastic MVS depth outliers without sacrificing angular completeness---the exact requirements of persistent 360$^\circ$ conditioning.
+
+\textbf{Spherical Discretization and Omnidirectional Metrics.}
+Equal-area spherical partitions such as HEALPix~\cite{gorski2005healpix} and Fibonacci spiral lattices~\cite{gonzalez2010fibonacci} avoid the polar singularity of latitude--longitude grids and minimize numerical integration error on $\SO$. In omnidirectional video coding, S-PSNR~\cite{yu2015spsnr} and WS-PSNR~\cite{sun2017wspsnr} correct ERP latitude distortion via cosine weighting during visual quality evaluation; we use WS-PSNR and cosine-weighted SSIM~\cite{wang2004ssim} throughout our evaluation. However, distortion compensation has not previously been formulated for \emph{point-cloud conditioning coverage gates, data filtering thresholds, and progressive spherical point-cloud sparsification} in generative 3D-conditioned video models.
+
+\textbf{Submodular Optimization and Active NBV Planning.}
+Classic results by Nemhauser~\emph{et~al.}~\cite{nemhauser1978submodular} guarantee that greedy maximization of a monotone submodular function subject to a cardinality constraint achieves at least $(1-1/e)\approx 0.632$ of the global optimum, accelerated dramatically in practice by CELF lazy evaluation~\cite{leskovec2007celf}. In active 3D reconstruction, Delmerico~\emph{et~al.}~\cite{delmerico2018nbv} benchmarked volumetric information-gain metrics for next-best-view (NBV) selection. We adapt this theoretical machinery from dense volumetric voxels to \emph{sparse trajectory-aware persistent spherical conditioning} on $\SO$, combining equal-solid-angle coverage with D-optimal bearing Fisher information.
+
+% ===========================================================================
+\section{Problem Formulation and Theory}
+\label{sec:theory}
+
+Let $P = \{(\mathbf{x}_i,\mathbf{c}_i,w_i)\}_{i=1}^{N}$ denote a 3D point cloud reconstructed from $M$ sparse perspective views (e.g., via MapAnything~\cite{keetha2026mapanything}), where $\mathbf{x}_i\in\R^3$ is position, $\mathbf{c}_i\in[0,1]^3$ is color, and $w_i\in(0,1]$ is intrinsic reconstruction confidence. Given a 6-DoF target camera trajectory $\mathcal{T} = \{\mathbf{T}_t = (\mathbf{R}_t,\mathbf{t}_t)\}_{t=1}^{T}$ with $\mathbf{R}_t\in\mathrm{SO}(3)$ and $\mathbf{t}_t\in\R^3$, each point induces a unit bearing vector in the camera's local frame:
+\begin{equation}
+\mathbf{u}_{i,t} = \frac{\mathbf{R}_t^\top(\mathbf{x}_i - \mathbf{t}_t)}{\|\mathbf{x}_i - \mathbf{t}_t\|_2} \in \SO, \qquad r_{i,t} = \|\mathbf{x}_i - \mathbf{t}_t\|_2.
+\end{equation}
+In the ERP parametrization of resolution $H\times W$, pixel $(r,c)$ corresponds to latitude $\phi_r = \frac{\pi}{2} - \frac{(r+0.5)\pi}{H}\in(-\frac{\pi}{2},\frac{\pi}{2})$ and longitude $\lambda_c = -\pi + \frac{(c+0.5)2\pi}{W}\in(-\pi,\pi)$. Our goal is to select a subset $S\subseteq P$ with $|S|\le B \ll N$ (or select $M$ perspective views $\mathcal{V}_M\subseteq\mathcal{V}$) maximizing persistent, reliable spherical conditioning along $\mathcal{T}$.
+
+\subsection{ERP Polar Bias and Distortion-Compensated Coverage}
+
+\begin{proposition}[ERP Coverage Bias and Unbiasedness of \dcc{}]
+\label{prop:erp_bias}
+Let $m:\SO\to\{0,1\}$ be a measurable binary coverage indicator on the unit sphere, and define its true solid-angle coverage $C_{\SO} = \frac{1}{4\pi}\int_{\SO} m(\mathbf{u})\,d\Omega(\mathbf{u})$.
+\begin{enumerate}
+    \item Unweighted ERP pixel coverage satisfies $C_{\mathrm{ERP}} = \frac{1}{2\pi^2}\int_{-\pi}^{\pi}\!\int_{-\pi/2}^{\pi/2} m(\phi,\lambda)\,d\phi\,d\lambda$, which over-weights each latitude $\phi$ relative to $\SO$ by the Jacobian factor $\frac{2}{\pi\cos\phi}$ (diverging as $\phi\to\pm\frac{\pi}{2}$). For any symmetric polar cap $|\phi|\ge\phi_0$,
+    \begin{equation}
+    C_{\mathrm{ERP}}(\phi_0) = 1 - \frac{2\phi_0}{\pi}, \qquad C_{\SO}(\phi_0) = 1 - \sin\phi_0,
+    \end{equation}
+    yielding an over-weighting ratio $\rho_{\mathrm{cap}}(\phi_0) = \frac{1-2\phi_0/\pi}{1-\sin\phi_0}$ that grows unboundedly as $\phi_0\to\frac{\pi}{2}$ (e.g., $2.49\times$ at $60^\circ$, $4.89\times$ at $75^\circ$, and $14.78\times$ at $85^\circ$).
+    \item The worst-case absolute bias is achieved by indicators placing all mass on $|\phi| > \phi^* = \arccos(2/\pi) \approx 50.46^\circ$ (where $\frac{2}{\pi} > \cos\phi$), yielding the tight bound
+    \begin{equation}
+    \sup_{m} \big|C_{\mathrm{ERP}}(m) - C_{\SO}(m)\big| = \sin\phi^* - \frac{2\phi^*}{\pi} \approx 0.2105.
+    \end{equation}
+    \item On a discrete $H\times W$ ERP grid, defining normalized cosine row weights $w_r = \frac{\cos\phi_r}{\sum_{r'=0}^{H-1}\cos\phi_{r'}}$ and
+    \begin{equation}
+    C_{\mathrm{DC}} = \frac{1}{W}\sum_{r=0}^{H-1}\sum_{c=0}^{W-1} w_r\, m_{r,c}
+    \label{eq:dcc}
+    \end{equation}
+    yields an exact midpoint Riemann quadrature of $C_{\SO}$ with $\mathcal{O}(H^{-2})$ discretization error (and exact equality for constant $m$ or symmetric bands).
+\end{enumerate}
+\end{proposition}
+
+\begin{IEEEproof}
+Since $d\Omega = \cos\phi\,d\phi\,d\lambda$ and $C_{\mathrm{ERP}}$ uses uniform measure $\frac{1}{2\pi^2}\,d\phi\,d\lambda$, the Radon--Nikodym derivative is $\frac{d\mu_{\mathrm{ERP}}}{d\mu_{\SO}} = \frac{4\pi}{2\pi^2\cos\phi} = \frac{2}{\pi\cos\phi}$. Integrating over $|\phi|\ge\phi_0$ gives $C_{\mathrm{ERP}}(\phi_0) = \frac{2}{\pi}(\frac{\pi}{2}-\phi_0)=1-\frac{2\phi_0}{\pi}$ and $C_{\SO}(\phi_0) = \int_{\phi_0}^{\pi/2}\cos\phi\,d\phi = 1-\sin\phi_0$. For (2), let $\Delta(\phi)=\frac{2}{\pi}-\cos\phi$. The difference $C_{\mathrm{ERP}}(m)-C_{\SO}(m) = \int_0^{\pi/2} 2\,m(\phi)\Delta(\phi)\,d\phi$ is maximized by the indicator $m(\phi)=\one[\Delta(\phi)>0]$, i.e., $\phi\in(\phi^*,\frac{\pi}{2}]$ where $\cos\phi^*=\frac{2}{\pi}$. Evaluating $\int_{\phi^*}^{\pi/2} (\frac{2}{\pi}-\cos\phi)\,d\phi$ gives $(1-\frac{2\phi^*}{\pi})-(1-\sin\phi^*) = \sin\phi^*-\frac{2\phi^*}{\pi} = \sqrt{1-4/\pi^2} - \frac{2}{\pi}\arccos(2/\pi) \approx 0.2105$. By symmetry, the negative extremum equals $-0.2105$ (attained on $|\phi|<\phi^*$). For (3), because $\frac{1}{2}\sum_{r=0}^{H-1}\cos\phi_r\frac{\pi}{H} \to \int_0^{\pi/2}\cos\phi\,d\phi = 1$ with second-order midpoint error $\mathcal{O}(H^{-2})$, weighting by $w_r$ converges quadratically to $C_{\SO}$.
+\end{IEEEproof}
+
+Applying~\eqref{eq:dcc} per patch $p$ gives the drop-in \dcc{} conditioning scalar $c_{\mathrm{DC}}(p) = \frac{\sum_{(r,c)\in p} w_r m_{r,c}}{\sum_{(r,c)\in p} w_r}$, replacing unweighted patch coverage in \emph{Surround}'s AdaRMSNorm render adapter (Supplementary~A of~\cite{vuong2026surround}).
+
+\subsection{Jensen Gap and Coupon-Collector Penalty of Random Sampling}
+
+\begin{theorem}[Optimality of Equal-Solid-Angle Sampling]
+\label{thm:jensen}
+Partition $\SO$ into $K$ equal-solid-angle cells of area $\delta = 4\pi/K$. Suppose a point cloud follows a cell probability distribution $\bm{\rho}=(\rho_1,\dots,\rho_K)$ with $\rho_j \ge 0$ and $\sum_{j=1}^K \rho_j = 1$.
+\begin{enumerate}
+    \item \emph{(Strict Jensen Gap)} Under $B$ i.i.d.\ random draws from $\bm{\rho}$, the expected uncovered fraction of $\SO$ satisfies
+    \begin{equation}
+    \E[U_{\mathrm{rand}}(B)] = \frac{1}{K}\sum_{j=1}^{K}(1-\rho_j)^B \;\ge\; \Big(1-\frac{1}{K}\Big)^B,
+    \label{eq:jensen}
+    \end{equation}
+    with equality if and only if $\rho_j = 1/K$ for all $j$ (for $B\ge 2$). Similarly, in the Poisson limit, $\E[U_{\mathrm{rand}}(B)]\approx \frac{1}{K}\sum_j e^{-B\rho_j} \ge e^{-B/K}$.
+    \item \emph{(Coupon-Collector Budget Penalty)} To guarantee uncovered fraction $\E[U_{\mathrm{rand}}(B)]\le \epsilon$ even under an \emph{idealized uniform} cloud ($\rho_j=1/K$), random sampling requires
+    \begin{equation}
+    B_{\mathrm{rand}}(\epsilon) \ge K \ln(1/\epsilon),
+    \end{equation}
+    and to cover all $K$ cells with constant probability requires $B_{\mathrm{rand}} = \Theta(K\ln K)$ draws. In contrast, equal-solid-angle stratified sampling covers $\min(B, K_{\mathrm{occ}})$ cells deterministically, requiring only $B_{\mathrm{strat}}(\epsilon) = \lceil(1-\epsilon)K\rceil$ points---eliminating both the skewness gap and the $\ln(1/\epsilon)$ (or $\ln K$) redundancy factor.
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+For integer $B\ge 2$, the function $f(x)=(1-x)^B$ has second derivative $f''(x) = B(B-1)(1-x)^{B-2} > 0$ on $[0,1)$, so $f$ is strictly convex on $[0,1]$. By Jensen's inequality applied to the empirical average over $j\in\{1,\dots,K\}$,
+$\frac{1}{K}\sum_{j=1}^K f(\rho_j) \ge f\!\left(\frac{1}{K}\sum_{j=1}^K \rho_j\right) = f(1/K) = (1-1/K)^B$,
+with equality iff all $\rho_j$ coincide. Likewise, strict convexity of $x\mapsto e^{-Bx}$ yields $\frac{1}{K}\sum_j e^{-B\rho_j} \ge e^{-B/K}$ in the Poisson limit. Setting $e^{-B/K}\le \epsilon$ gives $B\ge K\ln(1/\epsilon)$; for full coverage ($\epsilon < 1/K$), the classic coupon-collector expectation is $K H_K = \Theta(K\ln K)$. Under equal-solid-angle stratification picking one distinct occupied cell per draw, cell count grows by $+1$ per step until all $K_{\mathrm{occ}}$ occupied cells are covered, giving $U_{\mathrm{strat}}(B) = 1 - \min(B,K_{\mathrm{occ}})/K$.
+\end{IEEEproof}
+
+\begin{remark}[Multi-View Frustum Skew]
+In sparse-view reconstructions such as \emph{Surround}, points originate by unprojecting $M$ pinhole cameras of FOV $\theta$ (each covering at most a fraction $\approx\sin^2(\theta/4)$ of $\SO$) onto scenes with depth dynamic range $r_{\max}/r_{\min}$ reaching $26\times$ outdoors. This induces heavy-tailed $\bm{\rho}$ where nearby overlapping surfaces receive $10$--$100\times$ higher angular density than far or peripheral regions, dramatically widening the Jensen gap in~\eqref{eq:jensen} (verified empirically on real scene clouds in Section~\ref{sec:exp_theory}).
+\end{remark}
+
+\subsection{Submodular Trajectory Coverage and Approximation Guarantee}
+
+For a trajectory $\mathcal{T} = \{\mathbf{T}_t\}_{t=1}^{T}$ and an equal-solid-angle partition of $\SO$ into $K$ cells $\{C_1,\dots,C_K\}$ of weight $\omega_j = 1/K$, let $a_{i,t,j} = \tilde{c}_i(\mathbf{T}_t)\,\one[\mathbf{u}_{i,t}\in C_j] \in [0,1]$ denote the reliability weight of point $i$ covering cell $j$ from pose $\mathbf{T}_t$. We define two trajectory-aggregated objectives for $S\subseteq P$:
+\begin{align}
+F_{\mathcal{T}}^{\max}(S) &= \frac{1}{T}\sum_{t=1}^{T}\sum_{j=1}^{K} \omega_j \max_{i\in S} a_{i,t,j}, \label{eq:fmax}\\
+F_{\mathcal{T}}^{\mathrm{sat}}(S) &= \frac{1}{T}\sum_{t=1}^{T}\sum_{j=1}^{K} \omega_j \!\left(1 - \prod_{i\in S}(1 - a_{i,t,j})\right), \label{eq:fsat}
+\end{align}
+with the convention $\max\emptyset = 0$ and $\prod\emptyset = 1$. Objective~\eqref{eq:fsat} models the exact expected fraction of cells surviving independent point dropout with probability $1-a_{i,t,j}$.
+
+\begin{theorem}[Submodularity and $(1-1/e)$ Optimality]
+\label{thm:submodular}
+Both $F_{\mathcal{T}}^{\max}$ and $F_{\mathcal{T}}^{\mathrm{sat}}$ are normalized ($F(\emptyset)=0$), monotone non-decreasing, and submodular set functions over $2^P$. Consequently, greedy (or CELF lazy-greedy~\cite{leskovec2007celf}) selection of budget $|S|\le B$ satisfies
+\begin{equation}
+F_{\mathcal{T}}(S_{\mathrm{greedy}}) \;\ge\; \left(1 - \frac{1}{e}\right) \max_{|S|\le B} F_{\mathcal{T}}(S).
+\end{equation}
+Identical guarantees hold for active view selection (\sonbv{}) over candidate view set $\mathcal{V}$ with $|V|\le M$ when $a_{v,t,j}$ denotes the indicator of view $v$ observing cell $j$ from pose $\mathbf{T}_t$.
+\end{theorem}
+
+\begin{IEEEproof}
+Since non-negative linear combinations preserve monotonicity and submodularity, it suffices to verify both properties for a single $(t,j)$ summand. Let $A\subseteq B'\subseteq P$ and $e\in P\setminus B'$, and abbreviate $a_i = a_{i,t,j}\in[0,1]$.
+
+\emph{Case $g^{\max}(S)=\max_{i\in S} a_i$:} Clearly $g^{\max}(\emptyset)=0$ and $g^{\max}(A)\le g^{\max}(B')$. Write $m_A = g^{\max}(A)$ and $m_{B'} = g^{\max}(B')\ge m_A$. The marginal gain is $\Delta(e\mid S) = \max(0, a_e - g^{\max}(S))$. Since $x\mapsto \max(0, a_e - x)$ is non-increasing and $m_A\le m_{B'}$, we immediately obtain $\Delta(e\mid A) \ge \Delta(e\mid B')$, proving submodularity.
+
+\emph{Case $g^{\mathrm{sat}}(S)=1-\prod_{i\in S}(1-a_i)$:} Let $q(S) = \prod_{i\in S}(1-a_i)\in[0,1]$. Because $1-a_i\in[0,1]$, $A\subseteq B'$ implies $q(A)\ge q(B')$, giving monotonicity. The marginal gain is $\Delta(e\mid S) = q(S) - q(S)(1-a_e) = a_e\, q(S)$. Since $a_e\ge 0$ and $q(A)\ge q(B')$, we have $\Delta(e\mid A) \ge \Delta(e\mid B')$.
+
+By the theorem of Nemhauser, Wolsey, and Fisher~\cite{nemhauser1978submodular}, greedy maximization achieves at least $(1-1/e)\,\mathrm{OPT}$.
+\end{IEEEproof}
+
+\emph{Critical insight (confidence cannibalization):} Although $F_{\mathcal{T}}^{\mathrm{sat}}$ is submodular, its marginal gain $a_e\,q(S)$ allows a high-confidence redundant point in a \emph{partially covered} cell ($q_B = 1-0.5=0.5$, $a_e=0.7\Rightarrow \Delta=0.35$) to beat a lower-confidence point in a \emph{completely empty} cell ($q_A=1$, $a_e=0.15\Rightarrow \Delta=0.15$), creating angular blind spots! Conversely, $F_{\mathcal{T}}^{\max}$ with mildly shifted weights $a_i\in[0.75,1.0]$ strictly fills every empty cell before refining already-covered cells (confirmed in Section~\ref{sec:exp_ablation}).
+
+\subsection{Bearing Fisher Information and Pose Observability}
+
+To explain why sparse angular collapse destroys 6-DoF camera controllability (Table~8 of~\cite{vuong2026surround}), consider the tangent-space Jacobian $\mathbf{J}_i\in\R^{3\times 6}$ of a local unit bearing $\mathbf{u}_i = \mathbf{R}^\top(\mathbf{x}_i-\mathbf{t})/r_i$ with respect to an infinitesimal camera twist $\bm{\xi}=(\bm{\omega},\mathbf{v})\in\mathfrak{se}(3)$:
+\begin{equation}
+\mathbf{J}_i = \begin{bmatrix} [\mathbf{u}_i]_\times & -\frac{1}{r_i}(\mathbf{I}_3 - \mathbf{u}_i\mathbf{u}_i^\top) \end{bmatrix}.
+\end{equation}
+Under isotropic bearing noise variance $\sigma^2$, the 6-DoF bearing Fisher Information Matrix (FIM) is $\mathbf{I}(S,\mathbf{T}) = \frac{1}{\sigma^2}\sum_{i\in S} w_i\,\mathbf{J}_i^\top \mathbf{J}_i$, and the Cram\'er--Rao Lower Bound gives $\mathrm{Cov}(\hat{\bm{\xi}})\succeq \mathbf{I}(S,\mathbf{T})^{-1}$.
+
+\begin{proposition}[Rotation FIM Conditioning and Cone Collapse]
+\label{prop:fim}
+Let $\mathbf{I}_{\mathrm{rot}} = \frac{1}{\sigma^2}\sum_{i\in S} w_i (\mathbf{I}_3 - \mathbf{u}_i\mathbf{u}_i^\top)$ be the $3\times 3$ rotation block of $\mathbf{I}(S,\mathbf{T})$ with total weight $W_S = \sum_{i\in S} w_i$.
+\begin{enumerate}
+    \item \emph{(Isotropic optimum)} For any distribution of bearings, $\mathrm{tr}(\mathbf{I}_{\mathrm{rot}}) = 2W_S/\sigma^2$. Hence the minimum eigenvalue satisfies $\lambda_{\min}(\mathbf{I}_{\mathrm{rot}}) \le \frac{2W_S}{3\sigma^2}$, with equality (condition number $\kappa=1$, minimizing $\mathrm{tr}(\mathbf{I}_{\mathrm{rot}}^{-1})$ and maximizing $\log\det\mathbf{I}_{\mathrm{rot}}$) when bearings are isotropically distributed on $\SO$ (e.g., $\mathbb{E}[\mathbf{u}\mathbf{u}^\top]=\frac{1}{3}\mathbf{I}_3$).
+    \item \emph{(Cone collapse)} If all bearings lie within a narrow spherical cap of half-angle $\alpha\ll 1$ around optical axis $\mathbf{d}$, then for any point $\mathbf{d}^\top\mathbf{u}_i = \cos\theta_i \ge \cos\alpha$, so
+    \begin{equation}
+    \begin{split}
+    \lambda_{\min}(\mathbf{I}_{\mathrm{rot}}) &\le \mathbf{d}^\top\mathbf{I}_{\mathrm{rot}}\mathbf{d} = \frac{1}{\sigma^2}\sum_{i\in S} w_i \sin^2\theta_i \\
+    &\le \frac{W_S}{\sigma^2}\sin^2\alpha = \mathcal{O}(\alpha^2).
+    \end{split}
+    \end{equation}
+    Thus the roll-axis CRLB variance blows up as $\Omega(\alpha^{-2})$ when points clump inside a narrow cone (e.g., via confidence-only top-$B$ filtering or narrow frustum bias).
+\end{enumerate}
+\end{proposition}
+
+\begin{IEEEproof}
+Since $[\mathbf{u}_i]_\times^\top [\mathbf{u}_i]_\times = \mathbf{I}_3 - \mathbf{u}_i\mathbf{u}_i^\top$ and $\|\mathbf{u}_i\|_2=1$, its trace equals $3-1=2$. By linearity, $\mathrm{tr}(\mathbf{I}_{\mathrm{rot}}) = 2W_S/\sigma^2$. Because $\lambda_{\min}\le \frac{1}{3}\mathrm{tr}(\mathbf{I}_{\mathrm{rot}})$, the upper bound $\frac{2W_S}{3\sigma^2}$ holds with equality iff all three eigenvalues are equal. By AM--GM and AM--HM, equal eigenvalues simultaneously maximize $\det(\mathbf{I}_{\mathrm{rot}})$ and minimize $\mathrm{tr}(\mathbf{I}_{\mathrm{rot}}^{-1})$. For (2), the Rayleigh quotient along $\mathbf{d}$ yields $\mathbf{d}^\top(\mathbf{I}_3-\mathbf{u}_i\mathbf{u}_i^\top)\mathbf{d} = 1-(\mathbf{d}^\top\mathbf{u}_i)^2 = \sin^2\theta_i \le \sin^2\alpha$, bounding $\lambda_{\min}$ above by $(W_S/\sigma^2)\sin^2\alpha$.
+\end{IEEEproof}
+
+% ===========================================================================
+\section{Methodology}
+\label{sec:method}
+
+Guided by Section~\ref{sec:theory}, we design three complementary \sopcs{} sparsification algorithms (targeting distinct speed--optimality points), the active view selector \sonbv{}, and the drop-in \dcc{} conditioning interface.
+
+\subsection{\sopcs{}-Fib: Fast Hierarchical Equal-Area Stratification}
+Fixed-$K$ binning on $\SO$ suffers a dilemma: when $K\ll B$, multiple selected points collide inside the same cell; when $K\gg B$, dense regions occupy far more tiny cells and sampling degenerates toward random selection. \sopcs{}-Fib (Algorithm~\ref{alg:fib}) resolves this via a \emph{coarse-to-fine equal-solid-angle hierarchy}. Every point is mapped to equal-area coordinates $(s_y, s_\lambda) = (\frac{\sin\phi+1}{2}, \frac{\lambda+\pi}{2\pi}) \in [0,1)^2$ centered at the trajectory midpoint $\bar{\mathbf{t}} = \frac{1}{T}\sum_t \mathbf{t}_t$, and sorted once by descending reliability $w_i$. Across doubling resolutions $(n_{\mathrm{lat}}, n_{\mathrm{lon}}) = (2^\ell, 2^{\ell+1})$, we pick the single highest-confidence point inside every occupied cell that does not yet contain an already-selected point, halting exactly at budget $B$. Total runtime is $\mathcal{O}(N\log N)$ for the single sort plus $\mathcal{O}(N\log B)$ for hierarchical deduplication, with zero KD-tree overhead.
+
+\begin{algorithm}[t]
+\caption{\sopcs{}-Fib (Coarse-to-Fine Equal-Area Stratification)}
+\label{alg:fib}
+\begin{algorithmic}[1]
+\REQUIRE Point cloud $\{(\mathbf{x}_i, w_i)\}_{i=1}^N$, midpoint $\bar{\mathbf{t}}$, budget $B$
+\ENSURE Selected index set $S$ with $|S|=B$
+\STATE Compute bearings $\mathbf{u}_i = (\mathbf{x}_i-\bar{\mathbf{t}})/\|\mathbf{x}_i-\bar{\mathbf{t}}\|_2$
+\STATE Map to equal-area coords $s_{y,i} = \frac{u_{i,y}+1}{2}$, $s_{\lambda,i} = \frac{\mathrm{atan2}(u_{i,x},-u_{i,z})+\pi}{2\pi}$
+\STATE Sort indices $\pi$ by descending confidence $w_i$
+\STATE $S \leftarrow \emptyset$, $\ell \leftarrow 3$ (or $2$ if $B<100$)
+\WHILE{$|S| < B$ and $\ell \le \ell_{\max}$}
+  \STATE Cell key $k_i = \lfloor s_{y,i} 2^\ell \rfloor \cdot 2^{\ell+1} + \lfloor s_{\lambda,i} 2^{\ell+1} \rfloor$
+  \STATE $\mathcal{O} \leftarrow \{k_j : j\in S\}$ \COMMENT{already occupied cells}
+  \STATE Pick first (highest-$w_i$) index in $\pi\setminus S$ for each $k_i \notin \mathcal{O}$
+  \STATE Append up to $B-|S|$ picked indices (in $\pi$-order) to $S$
+  \STATE $\ell \leftarrow \ell + 1$
+\ENDWHILE
+\STATE If $|S|<B$, fill remaining slots from $\pi\setminus S$
+\RETURN $S$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{\sopcs{}-Multi: Trajectory-Aware Submodular Optimization}
+\sopcs{}-Multi maximizes~\eqref{eq:fmax} (default) or~\eqref{eq:fsat} across $T_s$ poses evenly subsampled along $\mathcal{T}$ using CELF lazy-greedy evaluation~\cite{leskovec2007celf}. Cell count scales adaptively as $K = \mathrm{clip}(\mathrm{round}(2.5B), 128, 2048)$ so cells remain informative across sparsity levels. For~\eqref{eq:fmax}, confidence is softly mapped to $a_i = 0.75 + 0.25\,w_i$, guaranteeing by Theorem~\ref{thm:submodular} both $(1-1/e)$ optimality and complete filling of uniquely observed empty cells before secondary refinement.
+
+\subsection{\sopcs{}-Geo: Multi-Pose Reliability-Modulated Geodesic Packing}
+Grid-based selectors (\emph{ERP-Grid}, \sopcs{}-Fib) still allow two points across a shared cell boundary to lie arbitrarily close in angle and collide within the same splat disk. \sopcs{}-Geo (Algorithm~\ref{alg:geo}) removes cell-boundary collisions completely by performing \emph{continuous multi-pose geodesic packing} on $\SO$ with soft reliability gating:
+\begin{equation}
+s(i \mid S) = g_\alpha(w_i) \cdot \frac{1}{T_s}\sum_{t=1}^{T_s} \sqrt{\max\!\big(0,\, 2 - 2\max_{j\in S}\,\mathbf{u}_{i,t}^\top \mathbf{u}_{j,t}\big)},
+\label{eq:sopcs_geo}
+\end{equation}
+where $g_\alpha(w_i) = (1-\alpha) + \alpha\,w_i$ ($\alpha\in[0,1]$) smoothly suppresses low-confidence flying pixels without discarding uniquely uncovered regions---directly fixing \emph{Surround}'s rigid $10\%$ quantile cutoff! For scalability on large clouds ($N > \max(6000, 2.5B)$), Stage~1 applies \sopcs{}-Fib centered at $\bar{\mathbf{t}}$ (rather than random pre-pooling, which we found destroys coverage support on skewed clouds) to form a high-coverage candidate pool $Q$ of size $M_Q$, after which Stage~2 performs incremental vectorized updates of $d^{\max}_{t,i}=\max_{j\in S}\mathbf{u}_{i,t}^\top\mathbf{u}_{j,t}$ in $\mathcal{O}(T_s M_Q B)$ time.
+
+\begin{algorithm}[t]
+\caption{\sopcs{}-Geo (Multi-Pose Reliability-Modulated Packing)}
+\label{alg:geo}
+\begin{algorithmic}[1]
+\REQUIRE Point cloud $\{(\mathbf{x}_i, w_i)\}_{i=1}^N$, poses $\{\mathbf{t}_t\}_{t=1}^{T_s}$, budget $B$, gate $\alpha$
+\ENSURE Selected index set $S$ with $|S|=B$
+\STATE Compute midpoint $\bar{\mathbf{t}} = \frac{1}{T_s}\sum_t \mathbf{t}_t$; $M_Q \leftarrow \min(N, \max(6000, \lceil 2.5B\rceil))$
+\STATE \textbf{Stage 1:} $Q \leftarrow \text{\sopcs{}-Fib}(P, \bar{\mathbf{t}}, M_Q)$ \COMMENT{equal-area pre-pooling}
+\STATE Compute bearings $\mathbf{u}_{i,t}\in\SO$ for $i\in Q, t=1\dots T_s$ and $g_i = (1-\alpha)+\alpha w_i$
+\STATE \textbf{Stage 2:} Seed $i_1 = \arg\max_{i\in Q} w_i$; $S\leftarrow\{i_1\}$; $d^{\max}_{t,i} \leftarrow \mathbf{u}_{i,t}^\top\mathbf{u}_{i_1,t}$
+\FOR{$k=2$ \TO $B$}
+  \STATE $i_k \leftarrow \arg\max_{i\in Q\setminus S}\; g_i \cdot \frac{1}{T_s}\sum_{t=1}^{T_s} \sqrt{\max(0, 2 - 2d^{\max}_{t,i})}$
+  \STATE $S \leftarrow S \cup \{i_k\}$
+  \STATE Update $d^{\max}_{t,i} \leftarrow \max(d^{\max}_{t,i}, \mathbf{u}_{i,t}^\top\mathbf{u}_{i_k,t})$ for all $t, i\in Q$
+\ENDFOR
+\RETURN $S$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{\sonbv{}: Submodular Spherical Active View Selection}
+Given a candidate pool $\mathcal{V}$ of perspective viewpoints (e.g., 24 positions/headings around a scene), \sonbv{} precomputes each view's binary equal-solid-angle cell occupancy $e_{v,t,j}\in\{0,1\}$ across target evaluation poses $\mathcal{T}$ (using $12\times 24$ uniform-$\sin\phi$ cells) and greedily picks $M$ views maximizing marginal equal-area coverage plus a mild normalized D-optimal bearing-FIM tie-breaker:
+\begin{equation}
+\begin{split}
+\Delta_{\mathrm{NBV}}(v \mid \mathcal{V}_s) &= \sum_{t,j} e_{v,t,j}\,\one[\text{cell }(t,j)\text{ uncovered}] \\
+&\quad + \beta\,\frac{T K}{M}\,\widehat{\log\det}\,\mathbf{I}_v,
+\end{split}
+\end{equation}
+with $\beta=0.02$. By Theorem~\ref{thm:submodular}, the primary coverage term is strictly monotone submodular, yielding near-optimal sparse-view capture budgets.
+
+\subsection{Drop-In Integration with \emph{Surround}}
+Integrating \sopcs{} and \dcc{} into \emph{Surround}~\cite{vuong2026surround} requires zero architectural changes and only three lightweight modifications: (1)~replace random point-cloud subsampling (and the fixed $10\%$ quantile confidence drop) before cube-face splatting with \sopcs{}-Fib or \sopcs{}-Geo; (2)~replace unweighted patch pixel coverage in the AdaRMSNorm render adapter (Supplementary~A of~\cite{vuong2026surround}) with the cosine-weighted patch \dcc{} $c_{\mathrm{DC}}(p)$; and (3)~replace the $5\%$ unweighted ERP clip filter (Supplementary~B) with $C_{\mathrm{DC}}\ge 0.05$.
+
+% ===========================================================================
+\section{Experimental Setup}
+\label{sec:setup}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig1_teaser.pdf}
+  \caption{Qualitative teaser on \emph{MultiRoom} (Turn-135$^\circ$ midpoint, $B=3{,}277/65{,}536=5\%$ budget, $192\times 384$ ERP). Top: raw cube-to-ERP point-cloud conditioning renders annotated with exact \dcc{}. Bottom: deterministic circular pull-push conditioning-readiness reconstructions~\cite{gortler1996lumigraph}. Compared to random subsampling (as in \emph{Surround}~\cite{vuong2026surround}) and polar-biased \emph{ERP-Grid}, \sopcs{}-Geo preserves continuous structural layout along floor, doorway, and walls without polar over-allocation.}
+  \label{fig:teaser}
+\end{figure*}
+
+\textbf{8-Scene 3D Benchmark Suite.}
+We construct a deterministic, analytically ray-cast 3D benchmark of eight diverse textured architectural and outdoor scenes (Table~\ref{tab:scenes}), each built from exact axis-aligned textured boxes (procedural wood planks, ceramic tile, brick, plaster, rugs, bookshelves, abstract wall art, foliage, window mullions, metal facades, and stone) lit by ambient hemisphere plus point sources. Four sparse unordered perspective input views ($80\times 80$, $90^\circ$ HFOV for quantitative sweeps; $128\times 128$ for qualitative figures) are back-projected into a multi-view point cloud that faithfully reproduces frustum clumping, grazing-angle foreshortening, multi-view overlap, and distance-dependent confidence $w_i = \mathrm{clip}(\cos^{0.5}\theta_{\mathrm{inc}}\,e^{-d/\tau}, 0.05, 1)$ (with $\tau=30\,\text{m}$ outdoors, $14\,\text{m}$ indoors).
+
+\begin{table}[t]
+\centering
+\caption{Characteristics of the 8-Scene Analytical 3D Benchmark Suite ($80\times 80\times 4$ Input Views).}
+\label{tab:scenes}
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{llrrr}
+\toprule
+Scene & Category & $N$ pts & Depth (m) & Ratio \\
+\midrule
+LivingRoom    & Indoor   & 25,600 & 1.03--5.59   & $5.4\times$ \\
+MultiRoom     & Indoor   & 25,600 & 0.80--7.15   & $8.9\times$ \\
+LongCorridor  & Corridor & 25,600 & 1.43--13.18  & $9.2\times$ \\
+AtriumHall    & Atrium   & 25,600 & 1.81--12.76  & $7.0\times$ \\
+Courtyard     & Outdoor  & 18,496 & 1.85--48.38  & $26.2\times$ \\
+KitchenDining & Indoor   & 25,600 & 0.52--6.36   & $12.3\times$ \\
+OfficeLShape  & Indoor   & 25,600 & 1.59--7.86   & $4.9\times$ \\
+StreetCanyon  & Outdoor  & 21,245 & 1.80--45.51  & $25.3\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Trajectories and Rendering Pipeline.}
+Following Supplementary~D of~\cite{vuong2026surround}, every scene defines four 7-frame trajectories: \emph{linear} ($\theta=0^\circ$ yaw interpolation between paired input views), \emph{turn90} and \emph{turn135} (adding $\theta\sin(\pi u)$ yaw excursion away from the input views), and \emph{offpath} (an elevation-varying loop that never passes through the input cameras). We score three interior frames ($u\in\{0.25,0.50,0.75\}$) using the exact cube-map-to-ERP splatting pipeline of \emph{Surround}'s Supplementary~A: z-buffered splatting onto six $90^\circ$ cube faces ($80\times 80$, disk radius $r=1\,\text{px}$ unless ablated) resampled to $96\times 192$ ERP ($144\times 144$ faces and $192\times 384$ ERP for qualitative figures).
+
+\textbf{Baselines.}
+We benchmark seven baselines alongside our three \sopcs{} variants, all receiving identical trajectory-midpoint anchors $\bar{\mathbf{t}}$ for fairness: (1)~\emph{Random} (uniform subsampling, \emph{Surround} Table~8); (2)~\emph{Conf-TopK} (top-$B$ highest confidence); (3)~\emph{InvDepth-Rand} (importance sampling $\propto r_i^2$); (4)~\emph{Voxel-3D} (cubic voxel grid with binary-searched edge length to match $B$); (5)~\emph{FPS-3D} (Euclidean 3D FPS~\cite{eldar1997fps,qi2017pointnetpp}); (6)~\emph{FPS-Sph} (geodesic FPS on $\SO$); and (7)~\emph{ERP-Grid} (uniform lat--lon grid stratification, directly ablating polar over-allocation). Stochastic baselines are averaged over 3 random seeds per scene.
+
+\textbf{Evaluation Metrics.}
+We report: (i)~\dcc{}~\eqref{eq:dcc} and unweighted \emph{ERP-Cov}; (ii)~deterministic circular pull-push reconstruction~\cite{gortler1996lumigraph} \emph{WS-PSNR}~\cite{sun2017wspsnr}, cosine-weighted \emph{SSIM}~\cite{wang2004ssim}, and $90^\circ$-HFOV perspective-crop PSNR; (iii)~\emph{Max Void} angle $\theta_{\max}$ (largest empty spherical cap radius measured on a 1,024-point Fibonacci sphere~\cite{gonzalez2010fibonacci}); (iv)~normalized spherical entropy $H_{\mathrm{norm}}\in[0,1]$ over 256 Fibonacci cells; (v)~6-DoF bearing FIM $\log\det\mathbf{I}$, rotation condition number $\kappa$, CRLB, and actual Gauss--Newton Huber-IRLS pose errors (\emph{RotErr}, \emph{ATE} as \% path length) under $\sigma=0.008\,\text{rad}$ bearing noise and $6^\circ$/$26\,\text{cm}$ initial perturbation; (vi)~3D depth error and outlier fraction under noise; and (vii)~CPU runtime (ms). Statistical significance is assessed across the 8 paired scene means via two-sided Wilcoxon signed-rank tests.
+
+% ===========================================================================
+\section{Results and Analysis}
+\label{sec:results}
+
+\subsection{Theory Verification (Propositions~\ref{prop:erp_bias}, \ref{prop:fim} and Theorem~\ref{thm:jensen})}
+\label{sec:exp_theory}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.94\textwidth]{figures/fig2_theory.pdf}
+  \caption{Exact numerical verification of our theoretical results. (a)~Proposition~\ref{prop:erp_bias}: unweighted ERP coverage over-reports polar caps by $2.49\times$ at $60^\circ$, $4.89\times$ at $75^\circ$, and $14.78\times$ at $85^\circ$, while \dcc{} matches exact $\SO$ measure precisely. (b)~Theorem~\ref{thm:jensen}: analytical $\E[U_{\mathrm{rand}}]$ (curves) matches 40-trial Monte Carlo averages (markers) to $<0.003$; real \emph{LongCorridor} and \emph{Courtyard} point-cloud skews widen the Jensen gap to $2.3\times$ and $4.3\times$ above the uniform bound at $B/K=2.0$. (c)~Proposition~\ref{prop:fim}: concentrating points in a cone of half-angle $\alpha$ collapses $\lambda_{\min}(\mathbf{I}_{\mathrm{rot}})$ as $\mathcal{O}(\alpha^2)$.}
+  \label{fig:theory}
+\end{figure*}
+
+Fig.~\ref{fig:theory} validates all three analytical results with near-machine precision:
+\begin{itemize}
+    \item \emph{Proposition~\ref{prop:erp_bias}:} On a $960\times 1920$ ERP grid, polar caps $|\phi|\ge\{30^\circ, 45^\circ, 60^\circ, 75^\circ, 85^\circ\}$ report unweighted ERP coverage $\{0.6667, 0.5000, 0.3333, 0.1667, 0.0563\}$ versus exact $\SO$ values $\{0.5000, 0.2929, 0.1340, 0.0341, 0.0038\}$ (ratios $1.33\times, 1.71\times, 2.49\times, 4.89\times, 14.78\times$), while \dcc{} matches exact $\SO$ to within $0.0001$. On \emph{real} unmasked 3D scenes (full 100\% cloud), unweighted ERP misreports coverage by $+0.1025$ on \emph{LongCorridor} ($0.4930$ vs.\ $0.3905$), $+0.0447$ on \emph{OfficeLShape}, $-0.0844$ on \emph{Courtyard} ($0.1918$ vs.\ $0.2761$), $-0.0481$ on \emph{MultiRoom}, and $-0.0472$ on \emph{KitchenDining}---a swing exceeding $18$ percentage points between polar-heavy and horizon-heavy scenes!
+    \item \emph{Theorem~\ref{thm:jensen}:} At $B/K=2.0$ ($K=512$), the uniform Jensen bound is $0.1353$ (exact $(1-1/K)^B=0.1351$, Monte Carlo $0.1361$). Real multi-view skewness dramatically amplifies uncovered area: \emph{mild skew} yields $0.2902$ (MC $0.2885$, $2.1\times$ worse), \emph{LongCorridor} yields $0.3128$ (MC $0.3118$, $2.3\times$ worse), and \emph{Courtyard} yields $0.5833$ (MC $0.5805$, $4.3\times$ worse!). Stratified equal-solid-angle sampling achieves $0.0000$ uncovered fraction on full-support distributions (and hits exact $K_{\mathrm{occ}}$ saturation on \emph{Courtyard}).
+    \item \emph{Proposition~\ref{prop:fim}:} As cone half-angle shrinks from $180^\circ$ to $5^\circ$, the normalized minimum rotation-FIM eigenvalue $\lambda_{\min}/\lambda_{\mathrm{iso}}$ collapses by more than two orders of magnitude ($<10^{-2}$), matching the predicted $\sin^2\alpha$ roll-axis singularity.
+\end{itemize}
+
+\subsection{Main Sparsity Sweep (Analog of \emph{Surround} Table~8)}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.94\textwidth]{figures/fig3_sparsity_curves.pdf}
+  \caption{8-scene mean sparsity sweep on the flagship \emph{Turn-135$^\circ$} trajectory across budgets $0.5\%$--$50\%$ (shaded bands: $\pm 0.5\sigma$ for \sopcs{}-Geo and \emph{Random}). \sopcs{}-Geo consistently dominates \dcc{}, pull-push SSIM, angular blind-spot radius $\theta_{\max}$, and spherical entropy $H_{\mathrm{norm}}$ across the sparse regime where \emph{Surround}'s random subsampling collapses.}
+  \label{fig:sparsity}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Quantitative Comparison Across Point Budgets on the Flagship \emph{Turn-135$^\circ$} Trajectory (8-Scene Mean; Full 100\% Reference: \dcc{}$=0.4683$, WS-PSNR$=14.69$\,dB, SSIM$=0.495$, Crop$=19.44$\,dB, Void$=32.5^\circ$).}
+\label{tab:main_sparsity}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{l cc cc cc cc cc c}
+\toprule
+ & \multicolumn{2}{c}{$B=1\%$} & \multicolumn{2}{c}{$B=2\%$} & \multicolumn{2}{c}{$B=5\%$} & \multicolumn{2}{c}{$B=10\%$} & \multicolumn{2}{c}{$B=20\%$} & $B=5\%$ \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-12}
+Method & \dcc{}$\uparrow$ & Void$\downarrow$ & \dcc{}$\uparrow$ & Void$\downarrow$ & \dcc{}$\uparrow$ & Void$\downarrow$ & \dcc{}$\uparrow$ & Void$\downarrow$ & \dcc{}$\uparrow$ & SSIM$\uparrow$ & Time (ms) \\
+\midrule
+Random~\cite{vuong2026surround} & 0.0179 & 49.6$^\circ$ & 0.0337 & 45.3$^\circ$ & 0.0732 & 40.0$^\circ$ & 0.1268 & 37.8$^\circ$ & 0.2072 & 0.472 & \best{0.2} \\
+Conf-TopK                       & 0.0037 & 126.8$^\circ$ & 0.0082 & 123.5$^\circ$ & 0.0174 & 107.6$^\circ$ & 0.0319 & 94.3$^\circ$ & 0.0626 & 0.391 & 0.1 \\
+InvDepth-Rand                   & 0.0157 & 62.9$^\circ$ & 0.0275 & 56.8$^\circ$ & 0.0569 & 48.0$^\circ$ & 0.0956 & 42.3$^\circ$ & 0.1524 & 0.455 & 2.1 \\
+Voxel-3D                        & 0.0200 & 47.3$^\circ$ & 0.0352 & 39.4$^\circ$ & 0.0822 & 34.8$^\circ$ & 0.1429 & 33.6$^\circ$ & 0.2357 & 0.483 & 49.2 \\
+FPS-3D~\cite{qi2017pointnetpp}  & 0.0182 & 41.3$^\circ$ & 0.0373 & 37.3$^\circ$ & 0.0876 & 35.4$^\circ$ & 0.1476 & 34.5$^\circ$ & 0.2434 & 0.483 & 207.6 \\
+ERP-Grid                        & 0.0287 & 40.2$^\circ$ & 0.0433 & 36.4$^\circ$ & 0.1105 & 34.2$^\circ$ & 0.1929 & 33.1$^\circ$ & 0.3208 & 0.488 & 4.5 \\
+FPS-Sph                         & 0.0240 & 36.7$^\circ$ & 0.0475 & 35.6$^\circ$ & 0.1164 & 35.0$^\circ$ & 0.1951 & 34.2$^\circ$ & 0.3154 & 0.493 & 20.7 \\
+\midrule
+\sopcs{}-Fib (ours)             & 0.0218 & 42.0$^\circ$ & 0.0471 & 35.3$^\circ$ & 0.1069 & 34.6$^\circ$ & 0.1776 & 33.2$^\circ$ & 0.3232 & 0.485 & 7.2 \\
+\sopcs{}-Multi (ours)           & \best{0.0292} & 39.6$^\circ$ & 0.0464 & 36.6$^\circ$ & 0.1075 & 35.4$^\circ$ & 0.1804 & 34.4$^\circ$ & 0.2715 & 0.487 & 124.6 \\
+\sopcs{}-Geo (ours)             & 0.0289 & \best{34.6$^\circ$} & \best{0.0574} & \best{33.6$^\circ$} & \best{0.1244} & \best{32.9$^\circ$} & \best{0.2211} & \best{32.8$^\circ$} & \best{0.3403} & \best{0.496} & 194.3 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Wilcoxon Signed-Rank Tests Across 8 Scenes: \sopcs{}-Geo vs.\ Baselines on \emph{Turn-135$^\circ$} (Exact Two-Sided $p$-Values).}
+\label{tab:stats}
+\setlength{\tabcolsep}{2.3pt}
+\footnotesize
+\begin{tabular}{l cc cc cc}
+\toprule
+ & \multicolumn{2}{c}{$B=2\%$} & \multicolumn{2}{c}{$B=5\%$} & \multicolumn{2}{c}{$B=10\%$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Baseline & $\Delta$\dcc{} & $p$ & $\Delta$\dcc{} & $p$ & $\Delta$\dcc{} & $p$ \\
+\midrule
+Random       & $+70.2\%$ & 0.0078 & $+69.9\%$ & 0.0078 & $+74.4\%$ & 0.0078 \\
+Voxel-3D     & $+63.0\%$ & 0.0078 & $+51.3\%$ & 0.0078 & $+54.7\%$ & 0.0078 \\
+FPS-3D       & $+54.0\%$ & 0.0391 & $+41.9\%$ & 0.0078 & $+49.8\%$ & 0.0078 \\
+ERP-Grid     & $+32.8\%$ & 0.0078 & $+12.5\%$ & 0.0781 & $+14.6\%$ & 0.0156 \\
+FPS-Sph      & $+21.0\%$ & 0.4609 & $+6.8\%$  & 0.3828 & $+13.3\%$ & 0.0078 \\
+\sopcs{}-Fib & $+22.0\%$ & 0.3125 & $+16.4\%$ & 0.1094 & $+24.5\%$ & 0.0156 \\
+\midrule
+\multicolumn{7}{l}{\emph{Note: Max Void $\theta_{\max}$ gain is significant vs.\ all 5 baselines}} \\
+\multicolumn{7}{l}{at $B=1\%$ ($p\le 0.0156$) and $B=2\%$ ($p\le 0.0391$).} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:main_sparsity}, Table~\ref{tab:stats}, and Fig.~\ref{fig:sparsity} summarize the core sparsity sweep on \emph{Turn-135$^\circ$}. Three key patterns emerge:
+\begin{enumerate}
+    \item \emph{Massive gains over Random and Euclidean baselines:} \sopcs{}-Geo outperforms \emph{Random} by $+81.4\%$ \dcc{} at $0.5\%$ ($0.0176$ vs.\ $0.0097$), $+61.5\%$ at $1\%$ ($p=0.0234$), $+70.2\%$ at $2\%$ ($p=0.0078$), $+69.9\%$ at $5\%$ ($p=0.0078$), $+74.4\%$ at $10\%$ ($p=0.0078$), and $+64.2\%$ at $20\%$ ($0.3403$ vs.\ $0.2072$). At $20\%$ budget ($5\times$ compression), \sopcs{}-Geo recovers $72.7\%$ of the full $100\%$ point cloud's \dcc{} ($0.4683$) and slightly exceeds its pull-push SSIM ($0.496$ vs.\ $0.495$); at $50\%$ budget it reaches $97.6\%$ ($0.4570$ vs.\ $0.4683$). It likewise beats \emph{Voxel-3D} by $+44.0\%$--$+63.0\%$ and \emph{FPS-3D} by $+41.9\%$--$+58.5\%$ across $1\%$--$10\%$ ($p\le 0.0391$).
+    \item \emph{Strictly smaller blind spots and highest entropy:} Across $0.5\%$--$10\%$, \sopcs{}-Geo achieves the smallest $\theta_{\max}$ of all ten methods ($37.1^\circ$ vs.\ $56.4^\circ$ at $0.5\%$; $34.6^\circ$ vs.\ $49.6^\circ$ at $1\%$; $32.9^\circ$ vs.\ $40.0^\circ$ at $5\%$) and the highest spherical entropy $H_{\mathrm{norm}}$ ($0.922$--$0.926$ vs.\ $0.772$--$0.800$ for \emph{Random}).
+    \item \emph{Failure of naive confidence or inverse-depth heuristics:} \emph{Conf-TopK} collapses completely ($\theta_{\max}=126.8^\circ$ at $1\%$, WS-PSNR $=11.04\,\text{dB}$) because high-confidence points clump tightly near a single input camera. \emph{InvDepth-Rand} underperforms \emph{Random} ($0.0569$ vs.\ $0.0732$ at $5\%$) because squaring depth over-allocates points to narrow distant corridors/skyline corners.
+\end{enumerate}
+
+Notice also the bandwidth implication: storing a point as FP16 XYZ + UINT8 RGB + UINT8 confidence requires $10\,\text{bytes/pt}$. Compressing an average $24{,}168$-point cloud to $5\%$ cuts per-scene conditioning payload from $236.0\,\text{KB}$ to $11.8\,\text{KB}$ (and to $47.2\,\text{KB}$ at $20\%$); paired with splat radius $r=3$ (Section~\ref{sec:exp_ablation}), $5\%$ \sopcs{}-Geo reaches \dcc{}$=0.4643$---matching $99.1\%$ of the full $r=1$ reference at \emph{$20\times$ lower bandwidth}.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.94\textwidth]{figures/fig4_qualitative.pdf}
+  \caption{Qualitative comparison across three challenging regimes: \emph{MultiRoom} (Turn-135$^\circ$, $5\%$), \emph{LongCorridor} (Turn-135$^\circ$, $2\%$), and \emph{Courtyard} (Off-Path elevation loop, $5\%$). Corner inset reports exact frame \dcc{}. \sopcs{}-Geo delivers more uniform structural coverage across walls, hallways, and courtyard horizons while avoiding the polar band over-allocation visible on the ceiling/floor of \emph{ERP-Grid}.}
+  \label{fig:qual}
+\end{figure*}
+
+Fig.~\ref{fig:qual} illustrates these differences visually across indoor occlusion (\emph{MultiRoom}), extreme depth bias (\emph{LongCorridor}), and outdoor off-path exploration (\emph{Courtyard}).
+
+\subsection{Path-Type Breakdown and Latitude Profile}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.94\textwidth]{figures/fig5_paths_latitude.pdf}
+  \caption{(a)~Mean \dcc{} at $5\%$ budget stratified by camera trajectory type (mirroring Table~S2 of~\cite{vuong2026surround}). \sopcs{}-Geo ranks first on \emph{every} trajectory type, with the widest relative advantage over \emph{Random} on sharp $135^\circ$ turns ($+69.9\%$). (b)~Per-latitude pixel coverage across 18 bands at $5\%$ budget: \emph{ERP-Grid} wastes massive budget in the polar caps ($0.41$ at $-85^\circ$, $0.33$ at $+85^\circ$) while \sopcs{}-Geo remains smooth and balanced across the horizon.}
+  \label{fig:paths_lat}
+\end{figure*}
+
+Fig.~\ref{fig:paths_lat}(a) breaks down $5\%$ budget \dcc{} across all four trajectories: \sopcs{}-Geo achieves the highest \dcc{} on \emph{every} path type---\emph{linear} ($0.1377$ vs.\ $0.0970$ for \emph{Random}, $+42.0\%$), \emph{turn90} ($0.1202$ vs.\ $0.0769$, $+56.3\%$), \emph{turn135} ($0.1244$ vs.\ $0.0732$, $+69.9\%$), and \emph{offpath} ($0.1164$ vs.\ $0.0977$, $+19.1\%$)---mirroring \emph{Surround}'s Table~S2 trend where global spherical reasoning matters most under sharp turning excursions.
+
+Fig.~\ref{fig:paths_lat}(b) exposes the polar-allocation defect directly: \emph{ERP-Grid} concentrates coverage at $|\phi|>60^\circ$ ($0.41$ at $-85^\circ$ and $0.33$ at $+85^\circ$---over $4\times$ denser than its equator coverage of $\approx 0.08$), whereas \sopcs{}-Geo maintains balanced coverage across the entire latitude spectrum ($0.06$--$0.14$) with minimal polar waste.
+
+\subsection{Robustness to Depth Noise, Outliers, and Soft Reliability Gating}
+
+\begin{table}[t]
+\centering
+\caption{Depth-Noise and Outlier Robustness at $B=5\%$ on \emph{Turn-135$^\circ$} (Heavy Regime: Heteroscedastic $\sigma=0.25$, $18\%$ Outliers).}
+\label{tab:noise}
+\setlength{\tabcolsep}{2.8pt}
+\footnotesize
+\begin{tabular}{l cccc}
+\toprule
+Method & \dcc{}$\uparrow$ & Err (m)$\downarrow$ & Bad (\%)$\downarrow$ & WS-PSNR$\uparrow$ \\
+\midrule
+Random                    & 0.0807 & 2.197 & 73.1 & 14.33 \\
+Random ($-10\%$ drop)     & 0.0761 & 1.507 & 69.6 & 14.49 \\
+FPS-Sph                   & 0.1027 & 2.878 & 80.9 & 14.63 \\
+FPS-Sph ($-10\%$ drop)    & 0.1121 & 2.118 & 78.9 & 14.55 \\
+\midrule
+\sopcs{}-Fib (ours)       & 0.1151 & \best{0.593} & \best{32.2} & 14.95 \\
+\sopcs{}-Geo ($\alpha=0.00$) & 0.1162 & 4.058 & 87.2 & 14.46 \\
+\sopcs{}-Geo ($\alpha=0.25$) & \best{0.1211} & 1.834 & 59.4 & 14.81 \\
+\sopcs{}-Geo ($\alpha=0.55$) & 0.1130 & 1.170 & 45.5 & 15.07 \\
+\sopcs{}-Geo ($\alpha=0.80$) & 0.1161 & 0.673 & 34.9 & \best{15.10} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:noise} and Fig.~\ref{fig:nbv_noise}(b)--(c) uncover one of our strongest practical findings. Because flying-pixel outliers sit at displaced depths that project onto otherwise empty rays, \emph{unweighted} geometric samplers (\emph{FPS-Sph}, \sopcs{}-Geo with $\alpha=0.00$) actively \emph{seek out} outliers, resulting in $80.9\%$--$87.2\%$ bad-point contamination and $2.88$--$4.06\,\text{m}$ mean 3D error in the heavy regime! Applying \emph{Surround}'s hard $10\%$ quantile drop (\emph{FPS-Sph $-10\%$}) barely helps ($78.9\%$ bad points, $2.12\,\text{m}$ error). By contrast, \emph{continuous reliability gating}:
+\begin{itemize}
+    \item \sopcs{}-Geo ($\alpha=0.80$) cuts outlier contamination from $80.9\%$ to $34.9\%$ ($-46.0$ points), slashes 3D error by $4.3\times$ ($2.878\,\text{m}\to 0.673\,\text{m}$), \emph{simultaneously increases} \dcc{} ($0.1027\to 0.1161$), and achieves the highest pull-push WS-PSNR ($15.10\,\text{dB}$, $+0.77\,\text{dB}$ over \emph{Random}).
+    \item Fast \sopcs{}-Fib achieves the lowest error ($0.593\,\text{m}$, $4.85\times$ below \emph{FPS-Sph}) and lowest outlier rate ($32.2\%$) at only $7\,\text{ms}$.
+\end{itemize}
+On clean ground-truth depth, $\alpha=0.25$ yields the best coverage ($0.1244$) while preserving minimal depth error ($0.439\,\text{m}$ vs.\ $1.970\,\text{m}$ for \emph{FPS-Sph}), showing a clean, tunable accuracy--coverage Pareto knob.
+
+\subsection{6-DoF Camera Pose Observability and Recovery Error}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.88\textwidth]{figures/fig6_pose_recovery.pdf}
+  \caption{Actual 6-DoF spherical Gauss--Newton pose recovery error and CRLB across budgets $0.5\%$--$20\%$ under $\sigma=0.008\,\text{rad}$ bearing noise. Spherical samplers (\sopcs{}-Geo, \sopcs{}-Fib, \emph{FPS-Sph}, \emph{ERP-Grid}) maintain near-isotropic FIM conditioning ($\kappa\approx 1.39$--$1.50$) and consistently outperform Euclidean and random baselines in \emph{ATE} and rotation CRLB.}
+  \label{fig:pose}
+\end{figure*}
+
+Fig.~\ref{fig:pose} confirms Proposition~\ref{prop:fim} empirically on real 6-DoF pose recovery. At the extreme $B=0.5\%$ budget, \emph{Conf-TopK} exhibits severe cone collapse: rotation FIM condition number spikes to $\kappa=242.32$, causing \emph{RotErr}$=0.93^\circ$ and \emph{ATE}$=3.36\%$. By contrast, spherical samplers maintain near-isotropic conditioning ($\kappa=1.36$--$1.50$ at $0.5\%$, versus $2.15$--$2.28$ for \emph{Random}/\emph{Voxel-3D}/\emph{FPS-3D}), increasing $\log\det\mathbf{I}$ by $+1.8$ to $+2.9\,\text{nats}$, reducing \emph{ATE} by $30\%$--$40\%$ (e.g., $0.10\%$--$0.12\%$ vs.\ $0.15\%$--$0.20\%$ at $0.5\%$; $0.06\%$--$0.07\%$ vs.\ $0.09\%$--$0.10\%$ at $2\%$--$20\%$), and matching the predicted CRLB tightly throughout.
+
+\subsection{Active Next-Best-View Selection (\sonbv{})}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.88\textwidth]{figures/fig7_nbv_noise.pdf}
+  \caption{(a)~Active next-best-view selection from 24 candidate perspectives across $M\in\{2,3,4,6\}$ views evaluated on held-out \emph{offpath} + \emph{turn135} trajectories: \sonbv{} outperforms \emph{Random}, \emph{Uniform Yaw}, and \emph{Max Distance} by $1.7\times$--$2.5\times$. (b)~Mean 3D error of retained points under increasing heteroscedastic MVS depth noise and outliers. (c)~Heavy-noise Pareto trade-off showing continuous reliability gating ($\alpha=0.55$--$0.80$) dominating the upper-left corner.}
+  \label{fig:nbv_noise}
+\end{figure*}
+
+Fig.~\ref{fig:nbv_noise}(a) evaluates \sonbv{} on selecting $M\in\{2,3,4,6\}$ views from 24 candidate perspectives per scene, scored on held-out \emph{offpath} and \emph{turn135} paths. At $M=2$, \sonbv{} achieves \dcc{}$=0.3017$ (Void $=34.6^\circ$, $\log\det\mathbf{I}=88.52$) versus \emph{Random} ($0.1313$, $79.7^\circ$, $2.30\times$ lower), \emph{Uniform Yaw} ($0.1380$, $66.3^\circ$), and \emph{Max Distance} ($0.1200$, $79.6^\circ$). At $M=6$, \sonbv{} reaches \dcc{}$=0.5470$ (Void $=21.8^\circ$, $\log\det\mathbf{I}=89.00$) versus \emph{Random} ($0.3042$, $+79.8\%$), \emph{Uniform Yaw} ($0.2893$, $+89.1\%$), and \emph{Max Distance} ($0.3259$, $+67.8\%$).
+
+Interestingly, \emph{ERP-Cov NBV} performs closely to \sonbv{} ($0.2952$ vs.\ $0.3017$ at $M=2$; $0.5448$ vs.\ $0.5470$ at $M=6$, slightly higher at $M=3,4$ by $0.005$--$0.011$ due to the $\beta$ FIM tie-breaker trading raw cell count for pose stability). We attribute this small gap to our room candidate pools being predominantly horizon-aligned horizontal cameras whose vertical FOV naturally spans the ceiling and floor; \sonbv{} still achieves the lowest Void at $M=3,4,6$ and highest pull-push WS-PSNR and FIM $\log\det$ at $M=4,6$.
+
+\subsection{Ablations, Splat Radius, and Scalability}
+\label{sec:exp_ablation}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/fig8_ablations_scaling.pdf}
+  \caption{(a)~CPU runtime scaling from $N=10\text{k}$ to $400\text{k}$ points ($B=1{,}500$): \sopcs{}-Fib runs $5.8\times$ faster than \emph{Voxel-3D} at $400\text{k}$ ($215.6\,\text{ms}$ vs.\ $1{,}260\,\text{ms}$), while \sopcs{}-Geo scales gently via Stage~1 pre-pooling. (b)~Stratification and objective ablation at $5\%$ budget confirming our analytical insight: geodesic packing (\emph{Geo-Mean}) avoids both cell-boundary collisions and \emph{CELF-Sat} cannibalization. (c)~Effect of sampled trajectory pose count $T_s$ on \sopcs{}-Geo ($T_s=5$ gives peak \dcc{} and minimum $\theta_{\max}$).}
+  \label{fig:ablation}
+\end{figure*}
+
+Fig.~\ref{fig:ablation} summarizes the key ablations at $B=5\%$:
+\begin{itemize}
+    \item \emph{Zone and objective ablation (Fig.~\ref{fig:ablation}b):} \emph{Geo-Mean} (\sopcs{}-Geo) achieves the highest \dcc{} ($0.1244$), lowest Void ($32.9^\circ$), and highest entropy ($0.926$), beating \emph{Geo-Min} ($0.1133$, $34.0^\circ$), fixed-\emph{Fibonacci-K} ($0.1212$, $33.3^\circ$), \emph{ERP-Grid} ($0.1105$, $34.2^\circ$), \emph{CELF-Sat} ($0.1094$, $37.2^\circ$---directly confirming our confidence-cannibalization analysis in Section~\ref{sec:theory}!), \sopcs{}-Fib ($0.1069$, $34.6^\circ$), \emph{Iso-EqArea} ($0.1045$, $34.5^\circ$), and \emph{CELF-Max} ($0.1041$, $35.2^\circ$).
+    \item \emph{Trajectory pose count $T_s$ (Fig.~\ref{fig:ablation}c):} Moving from single-pose ($T_s=1$, \dcc{}$=0.1122$, Void $=34.0^\circ$) to multi-pose ($T_s=5$, \dcc{}$=0.1244$, Void $=32.9^\circ$) yields a clear $+10.9\%$ coverage boost and $-1.1^\circ$ smaller blind spot, saturating gently at $T_s=9$ ($0.1181$, $33.0^\circ$).
+    \item \emph{Splat radius $r\in\{0,1,2,3\}$:} Our advantage compounds with larger splat footprints because well-separated points avoid overlap! At $5\%$ budget: for $r=0$, \sopcs{}-Geo gets $0.0253$ vs.\ \emph{Random} $0.0167$ ($+51.5\%$); for $r=1$, $0.1244$ vs.\ $0.0657$ ($+89.3\%$); for $r=2$, $0.2762$ vs.\ $0.1401$ ($+97.1\%$); and for $r=3$, \best{0.4643} vs.\ $0.2511$ ($+84.9\%$), essentially matching the full $100\%$ $r=1$ cloud ($0.4683$) with $20\times$ fewer points!
+    \item \emph{Runtime scaling (Fig.~\ref{fig:ablation}a):} At $N=10\text{k}/100\text{k}/400\text{k}$ ($B=1{,}500$), \sopcs{}-Fib takes $4.18 / 34.94 / 215.57\,\text{ms}$ ($5.8\times$ faster than \emph{Voxel-3D}'s $1{,}260\,\text{ms}$ at $400\text{k}$), while \sopcs{}-Geo takes $273.8 / 295.5 / 583.3\,\text{ms}$ thanks to Stage~1 pre-pooling. For real-time streaming at $6.8\,\text{FPS}$ ($147\,\text{ms/frame}$ budget in \emph{Surround}-AR), \sopcs{}-Fib runs in under $35\,\text{ms}$ at $N=100\text{k}$ and \sopcs{}-Geo runs \emph{once per scene or chunk} amortized across dozens of frames.
+\end{itemize}
+
+\subsection{Real Pretrained Diffusion Validation (NVIDIA Tesla T4 GPU)}
+\label{sec:exp_gpu}
+
+To validate that conditioning-layer gains translate to a real pretrained generative model, we executed a GPU experiment on an NVIDIA Tesla~T4 (Kaggle, \texttt{fp16}, $18$ DPMSolver steps, $256\times 512$ ERP, $7.86\,\text{min}$ total runtime) using the public un-gated \texttt{stable-diffusion-v1-5/\allowbreak stable-diffusion-\allowbreak inpainting} pipeline initialized from circular pull-push pre-fills and scored with AlexNet \emph{LPIPS} across six indoor scenes on the flagship \emph{Turn-135$^\circ$} midpoint.
+
+\begin{table}[t]
+\centering
+\caption{Real Pretrained SD-1.5 Inpainting Results on NVIDIA Tesla~T4 (6-Scene Mean, \emph{Turn-135$^\circ$}, $256\times 512$ ERP; Full 100\% Ref.: \dcc{}$=0.411$, WS-PSNR$=14.46$\,dB, SSIM$=0.416$, LPIPS$=0.629$, Void$=29.2^\circ$).}
+\label{tab:kaggle_sd15}
+\setlength{\tabcolsep}{2.4pt}
+\footnotesize
+\begin{tabular}{l ccccc}
+\toprule
+Budget / Method & \dcc{}$\uparrow$ & WS-PSNR$\uparrow$ & SSIM$\uparrow$ & LPIPS$\downarrow$ & Void$\downarrow$ \\
+\midrule
+5\% Random         & 0.057 & 12.53 & \best{0.311} & \best{0.688} & 35.2$^\circ$ \\
+5\% FPS-3D         & 0.064 & 12.59 & 0.309 & 0.711 & 32.4$^\circ$ \\
+5\% ERP-Grid       & 0.082 & \best{13.36} & 0.255 & 0.730 & 29.5$^\circ$ \\
+5\% FPS-Sph        & \best{0.090} & 13.15 & 0.307 & 0.762 & 31.9$^\circ$ \\
+5\% \sopcs{}-Fib   & 0.070 & \best{13.36} & 0.273 & 0.711 & 29.7$^\circ$ \\
+5\% \sopcs{}-Geo   & 0.079 & 12.63 & 0.271 & 0.751 & \best{29.3$^\circ$} \\
+\midrule
+10\% Random        & 0.107 & 12.93 & 0.305 & 0.732 & 32.7$^\circ$ \\
+10\% Voxel-3D      & 0.101 & 13.33 & 0.272 & \best{0.708} & 29.5$^\circ$ \\
+10\% FPS-3D        & 0.130 & \best{13.56} & \best{0.318} & 0.738 & 30.3$^\circ$ \\
+10\% ERP-Grid      & 0.143 & 13.25 & 0.275 & 0.728 & 29.3$^\circ$ \\
+10\% FPS-Sph       & 0.145 & 13.40 & 0.276 & 0.781 & 30.2$^\circ$ \\
+10\% \sopcs{}-Fib  & \best{0.151} & 13.53 & 0.281 & 0.729 & 29.4$^\circ$ \\
+10\% \sopcs{}-Geo  & \best{0.151} & 13.35 & 0.264 & 0.759 & \best{29.2$^\circ$} \\
+\midrule
+20\% Random        & 0.168 & 13.66 & 0.304 & 0.748 & 31.5$^\circ$ \\
+20\% Voxel-3D      & 0.173 & 13.98 & 0.309 & 0.702 & 29.4$^\circ$ \\
+20\% FPS-3D        & 0.195 & 13.88 & 0.321 & 0.729 & 29.7$^\circ$ \\
+20\% ERP-Grid      & 0.241 & \best{14.22} & 0.322 & \best{0.688} & \best{29.2$^\circ$} \\
+20\% FPS-Sph       & 0.262 & 14.01 & 0.321 & 0.732 & 29.6$^\circ$ \\
+20\% \sopcs{}-Fib  & 0.234 & 14.03 & 0.312 & 0.705 & 29.4$^\circ$ \\
+20\% \sopcs{}-Geo  & \best{0.275} & 14.18 & \best{0.338} & 0.722 & \best{29.2$^\circ$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig9_kaggle_sd15.png}
+  \caption{Real pretrained SD-1.5 Inpainting GPU outputs on \emph{MultiRoom} (\emph{Turn-135$^\circ$}, $5\%$ budget, NVIDIA Tesla~T4). Top: raw sparsified conditioning renders; bottom: SD-1.5 completed panoramas. Because SD-1.5 is not trained on sparse ERP point clouds, sparse isolated pixels introduce speckled hallucination textures, yet \sopcs{}-Fib ($13.88\,\text{dB}$, LPIPS $=0.662$) and \sopcs{}-Geo ($12.42\,\text{dB}$, LPIPS $=0.682$) visibly preserve room layout better than \emph{Random} ($9.82\,\text{dB}$, LPIPS $=0.746$).}
+  \label{fig:kaggle_sd15}
+\end{figure*}
+
+Table~\ref{tab:kaggle_sd15} and Fig.~\ref{fig:kaggle_sd15} confirm two clear empirical patterns on real neural inference ($\sim 1.66\,\text{s/frame}$ on T4): (i)~at $B=10\%$ and $20\%$, \sopcs{}-Geo achieves the highest \dcc{} ($0.151$ vs.\ $0.107$ \emph{Random}, $+40.6\%$; $0.275$ vs.\ $0.168$, $+63.4\%$), the smallest angular blind spot ($29.2^\circ$, matching the full $100\%$ cloud!), and at $20\%$ the highest WS-SSIM ($0.338$ vs.\ $0.304$) alongside $+0.52\,\text{dB}$ WS-PSNR and lower LPIPS ($0.722$ vs.\ $0.748$) over \emph{Random}; at $5\%$, \sopcs{}-Fib matches the top WS-PSNR ($13.36\,\text{dB}$, $+0.83\,\text{dB}$ over \emph{Random}); (ii)~honestly, because generic SD-1.5 is \emph{not} trained to interpret isolated point-cloud splats, sparse $2\%$--$5\%$ renders induce speckled textures (raising LPIPS slightly relative to smooth hole fills), underscoring why diffusion models fine-tuned specifically on sparse ERP renders (such as \emph{Surround}~\cite{vuong2026surround}) benefit most directly from \sopcs{}.
+
+\subsection{Real-Sensor TUM RGB-D Validation}
+\label{sec:exp_tum}
+
+To test \sopcs{} on real-world Kinect depth noise, specular dropouts, and motion-capture 6-DoF poses without synthetic geometry, we evaluated three classic sequences from the TUM RGB-D benchmark~\cite{sturm2012tum} (\emph{fr1/room}, \emph{fr2/desk}, \emph{fr3/long\_office\_household}) on an NVIDIA Tesla~T4. For each sequence, 4 sparse real RGB-D frames unproject into a noisy metric point cloud; we evaluate full-sphere \dcc{}, angular void $\theta_{\max}$, held-out real camera perspective coverage (\emph{Pcov}), and SD-1.5 inpainting against 4 unseen real photographs ($288\times 384$).
+
+\begin{table}[t]
+\centering
+\caption{Real-Sensor TUM RGB-D Results (3-Scene Mean, Real Kinect Point Clouds; Full 100\% Ref.: \dcc{}$=0.1290$, Void$=95.8^\circ$, \emph{Pcov}$=0.460$, PSNR$=10.47$\,dB).}
+\label{tab:tum_sopcs}
+\setlength{\tabcolsep}{2.2pt}
+\footnotesize
+\begin{tabular}{@{}l cccc@{}}
+\toprule
+Budget / Method & \dcc{}$\uparrow$ & Void$\downarrow$ & Pcov$\uparrow$ & PSNR$\uparrow$ \\
+\midrule
+5\% Random        & 0.0653 & 98.1$^\circ$ & 0.075 & 10.55 \\
+5\% Voxel-3D      & 0.0681 & \best{95.9$^\circ$} & 0.058 & 10.27 \\
+5\% FPS-3D        & 0.0764 & 97.4$^\circ$ & 0.073 & \best{10.59} \\
+5\% ERP-Grid      & 0.0410 & 98.6$^\circ$ & 0.052 & 9.78 \\
+5\% FPS-Sph       & 0.0692 & 97.6$^\circ$ & \best{0.078} & 10.39 \\
+5\% \sopcs{}-Geo  & \best{0.0765} & 98.7$^\circ$ & 0.075 & 10.47 \\
+\midrule
+10\% Random       & 0.0819 & 97.6$^\circ$ & 0.131 & 10.59 \\
+10\% Voxel-3D     & 0.0956 & \best{95.8$^\circ$} & 0.113 & 10.47 \\
+10\% FPS-3D       & \best{0.0979} & 96.8$^\circ$ & 0.134 & \best{10.63} \\
+10\% ERP-Grid     & 0.0633 & 98.8$^\circ$ & 0.101 & 10.08 \\
+10\% FPS-Sph      & 0.0824 & 97.0$^\circ$ & \best{0.142} & 10.56 \\
+10\% \sopcs{}-Geo & 0.0967 & 97.1$^\circ$ & 0.131 & 10.36 \\
+\midrule
+20\% Random       & 0.0943 & 97.3$^\circ$ & 0.211 & \best{10.54} \\
+20\% Voxel-3D     & 0.1128 & \best{95.8$^\circ$} & 0.208 & 10.37 \\
+20\% FPS-3D       & \best{0.1182} & 96.7$^\circ$ & 0.226 & 10.36 \\
+20\% ERP-Grid     & 0.0897 & 98.5$^\circ$ & 0.177 & 10.46 \\
+20\% FPS-Sph      & 0.0989 & 96.7$^\circ$ & 0.236 & 10.37 \\
+20\% \sopcs{}-Geo & 0.1116 & 95.9$^\circ$ & \best{0.243} & 10.32 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:tum_sopcs} confirms that \sopcs{}-Geo generalizes to real-sensor Kinect clouds: it achieves the highest \dcc{} at $5\%$ ($0.0765$, $+17.2\%$ vs.\ \emph{Random} and $+86.6\%$ vs.\ \emph{ERP-Grid}), $+18.1\%$--$+18.3\%$ \dcc{} over \emph{Random} at $10\%$--$20\%$, and the highest held-out real-camera \emph{Pcov} at $20\%$ ($0.243$, $+15.2\%$ vs.\ \emph{Random}, $+37.3\%$ vs.\ \emph{ERP-Grid}), recovering $86.5\%$ of the full real cloud's \dcc{} ($0.1116/0.1290$) and matching its hemisphere void bound ($95.9^\circ$ vs.\ $95.8^\circ$) with $5\times$ fewer points. (Because generic SD-1.5 is trained on contiguous box masks rather than isolated real Kinect dots, all methods—including the full $100\%$ reference at $10.47\,\text{dB}$—exhibit sparse-mask speckling, reinforcing the need for point-cloud-trained diffusion decoders such as \emph{Surround}~\cite{vuong2026surround}.)
+
+% ===========================================================================
+\section{Discussion, Limitations, and Future Work}
+\label{sec:discussion}
+
+\textbf{When to Choose \sopcs{}-Fib vs.\ \sopcs{}-Geo.}
+Our results reveal a clean deployment guideline: \sopcs{}-Fib excels when per-frame CPU latency is critical ($4$--$35\,\text{ms}$ up to $100\text{k}$ points) or noise is severe ($0.593\,\text{m}$ error at $32.2\%$ outliers); \sopcs{}-Geo excels when the scene cloud is selected once per trajectory (or per autoregressive chunk), maximizing \dcc{} ($+69.9\%$--$+81.4\%$ vs.\ \emph{Random}), minimizing angular voids, and offering tunable outlier rejection via $\alpha$.
+
+\textbf{Limitations.}
+First, while we added real pretrained SD-1.5 Inpainting GPU validation on an NVIDIA Tesla~T4 (Section~\ref{sec:exp_gpu}) and real-sensor TUM RGB-D validation (Section~\ref{sec:exp_tum}), running \emph{Surround}'s 16B Cosmos~3~Nano backbone~\cite{vuong2026surround} (requiring $\sim 80$--$96\,\text{GB}$ VRAM) to measure downstream FVD and 3DGUT reconstruction quality remains future work. Second, our procedural 3D suite provides exact ground-truth geometry, normals, and depth, but real-world captures additionally contain specularities, thin vegetation, dynamic objects, and camera-pose calibration drift. Third, in \sonbv{}, the narrow margin over \emph{ERP-Cov NBV} on wall-dominated indoor rooms indicates that distortion compensation matters most when candidate pools include pitched/elevated cameras or long narrow corridors. Finally, our pipeline assumes static scene geometry; extending \sopcs{} to 4D dynamic clouds and closed-loop generative 3D memory (where synthesized 360$^\circ$ frames update the persistent point cloud online with provenance-aware confidence decay) represents a compelling avenue for future work.
+
+% ===========================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We analyzed three fundamental geometric bottlenecks in persistent-3D-conditioned 360$^\circ$ video generation~\cite{vuong2026surround}: density-biased random subsampling, equirectangular polar distortion in coverage metrics and conditioning gates, and rigid confidence thresholding. Through four formal results (Propositions~\ref{prop:erp_bias} and~\ref{prop:fim}, Theorems~\ref{thm:jensen} and~\ref{thm:submodular}), we established exact ERP bias bounds, Jensen-gap and coupon-collector penalties, submodular $(1-1/e)$ guarantees, and bearing-FIM pose-observability bounds. Our \sopcs{}, \dcc{}, and \sonbv{} algorithms translate these insights into drop-in, training-free upgrades that achieve $+61.5\%$--$+81.4\%$ higher \dcc{} over random subsampling at $0.5\%$--$10\%$ budgets, shrink blind spots by up to $19.3^\circ$, slash depth error by $4.3\times$ under heavy outliers, preserve near-isotropic 6-DoF pose conditioning, and double sparse-view capture efficiency. All source code, Kaggle T4 notebooks, and experimental logs are released under the MIT license at \url{https://github.com/mohansellappa/surround-3d-conditioning}~\cite{gounder2026repo}.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

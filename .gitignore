@@ -1,0 +1,27 @@
+# Python cache & environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Large intermediate binary caches
+*.npz
+*.zip
+*.tgz
+*.tar.gz
+
+# LaTeX build intermediates (keep .tex, .bib, figures/, and final main.pdf)
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+
+# OS files
+.DS_Store
+Thumbs.db

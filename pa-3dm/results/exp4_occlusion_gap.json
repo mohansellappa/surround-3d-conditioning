@@ -1,0 +1,2612 @@
+{
+  "gaps": [
+    2,
+    4,
+    6,
+    10,
+    14,
+    18
+  ],
+  "methods": [
+    "open_loop",
+    "kv_w2",
+    "kv_w5",
+    "naive_overwrite",
+    "naive_kalman",
+    "pa3dm"
+  ],
+  "records": [
+    {
+      "scene": "LivingRoom",
+      "gap": 2,
+      "method": "open_loop",
+      "hlc_psnr": 11.477132283320765,
+      "lc_psnr": 17.88255703607281,
+      "derr": 0.2853449583053589,
+      "dc_cov": 0.7760407169649761
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 2,
+      "method": "kv_w2",
+      "hlc_psnr": 14.450619665589828,
+      "lc_psnr": 16.517113697691848,
+      "derr": 0.357894629240036,
+      "dc_cov": 0.9802219487657038
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 2,
+      "method": "kv_w5",
+      "hlc_psnr": 17.492865793091884,
+      "lc_psnr": 17.4571801364337,
+      "derr": 0.4318023920059204,
+      "dc_cov": 0.9998859370471181
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 2,
+      "method": "naive_overwrite",
+      "hlc_psnr": 13.386957992759307,
+      "lc_psnr": 14.694238375888993,
+      "derr": 0.7231457233428955,
+      "dc_cov": 0.9542182203020746
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 2,
+      "method": "naive_kalman",
+      "hlc_psnr": 14.854043701792463,
+      "lc_psnr": 16.959136939338993,
+      "derr": 0.7406896948814392,
+      "dc_cov": 0.9594903518403473
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 2,
+      "method": "pa3dm",
+      "hlc_psnr": 14.613652837810223,
+      "lc_psnr": 19.02824093886479,
+      "derr": 0.404807984828949,
+      "dc_cov": 0.9331906844603025
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 4,
+      "method": "open_loop",
+      "hlc_psnr": 11.481422411282834,
+      "lc_psnr": 17.886469527417717,
+      "derr": 0.28524795174598694,
+      "dc_cov": 0.7760407169649761
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 4,
+      "method": "kv_w2",
+      "hlc_psnr": 12.627992072743186,
+      "lc_psnr": 15.567990681495482,
+      "derr": 0.4061431884765625,
+      "dc_cov": 0.8880545745855482
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 4,
+      "method": "kv_w5",
+      "hlc_psnr": 15.33654891003158,
+      "lc_psnr": 14.719313784641592,
+      "derr": 0.47749805450439453,
+      "dc_cov": 0.9998859370471181
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 4,
+      "method": "naive_overwrite",
+      "hlc_psnr": 12.351177393483841,
+      "lc_psnr": 13.40538199536464,
+      "derr": 0.8512025475502014,
+      "dc_cov": 0.9677621549363559
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 4,
+      "method": "naive_kalman",
+      "hlc_psnr": 14.207217157691172,
+      "lc_psnr": 15.507335520407645,
+      "derr": 0.8730899095535278,
+      "dc_cov": 0.9693035896984145
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 4,
+      "method": "pa3dm",
+      "hlc_psnr": 13.893155074767371,
+      "lc_psnr": 17.472699531655675,
+      "derr": 0.43447694182395935,
+      "dc_cov": 0.9397754648288575
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 6,
+      "method": "open_loop",
+      "hlc_psnr": 11.127965007495478,
+      "lc_psnr": 17.54080894308504,
+      "derr": 0.27466827630996704,
+      "dc_cov": 0.7760407169649761
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 6,
+      "method": "kv_w2",
+      "hlc_psnr": 12.651536633095947,
+      "lc_psnr": 15.73338836417577,
+      "derr": 0.37857869267463684,
+      "dc_cov": 0.8550110293696779
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 6,
+      "method": "kv_w5",
+      "hlc_psnr": 13.57238119369831,
+      "lc_psnr": 14.076417454684423,
+      "derr": 0.5880261659622192,
+      "dc_cov": 0.9564921694610182
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 6,
+      "method": "naive_overwrite",
+      "hlc_psnr": 12.063876313700215,
+      "lc_psnr": 12.721068601498565,
+      "derr": 0.9480228424072266,
+      "dc_cov": 0.9707756225194426
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 6,
+      "method": "naive_kalman",
+      "hlc_psnr": 13.885322720068308,
+      "lc_psnr": 14.836720593683303,
+      "derr": 0.9993851780891418,
+      "dc_cov": 0.97331775175027
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 6,
+      "method": "pa3dm",
+      "hlc_psnr": 13.925731824187226,
+      "lc_psnr": 16.90170013222321,
+      "derr": 0.4445701837539673,
+      "dc_cov": 0.9405773767777693
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 10,
+      "method": "open_loop",
+      "hlc_psnr": 11.660703709339462,
+      "lc_psnr": 18.063305503108072,
+      "derr": 0.2907266318798065,
+      "dc_cov": 0.7760407169649761
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 10,
+      "method": "kv_w2",
+      "hlc_psnr": 12.805094532121613,
+      "lc_psnr": 15.740171945589692,
+      "derr": 0.3887036144733429,
+      "dc_cov": 0.888447715240865
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 10,
+      "method": "kv_w5",
+      "hlc_psnr": 13.0539861545553,
+      "lc_psnr": 13.982627558675517,
+      "derr": 0.6620370149612427,
+      "dc_cov": 0.927092513269071
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 10,
+      "method": "naive_overwrite",
+      "hlc_psnr": 11.828647168574038,
+      "lc_psnr": 12.145897274478115,
+      "derr": 1.1509575843811035,
+      "dc_cov": 0.9761496964750729
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 10,
+      "method": "naive_kalman",
+      "hlc_psnr": 13.520267042368953,
+      "lc_psnr": 14.055109335902358,
+      "derr": 1.26747465133667,
+      "dc_cov": 0.9790009614250077
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 10,
+      "method": "pa3dm",
+      "hlc_psnr": 13.73474903491575,
+      "lc_psnr": 16.166353991730922,
+      "derr": 0.46338605880737305,
+      "dc_cov": 0.9414247943440637
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 14,
+      "method": "open_loop",
+      "hlc_psnr": 10.756686222602765,
+      "lc_psnr": 17.177140687558627,
+      "derr": 0.2771892845630646,
+      "dc_cov": 0.7760407169649761
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 14,
+      "method": "kv_w2",
+      "hlc_psnr": 13.296508322014368,
+      "lc_psnr": 16.027214652808254,
+      "derr": 0.36312735080718994,
+      "dc_cov": 0.9822037069783355
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 14,
+      "method": "kv_w5",
+      "hlc_psnr": 13.859385262725752,
+      "lc_psnr": 14.173029011000441,
+      "derr": 0.6534745097160339,
+      "dc_cov": 0.9999790899274605
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 14,
+      "method": "naive_overwrite",
+      "hlc_psnr": 11.304125492049623,
+      "lc_psnr": 11.457793931036448,
+      "derr": 1.3737950325012207,
+      "dc_cov": 0.9908045680152336
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 14,
+      "method": "naive_kalman",
+      "hlc_psnr": 12.986086262538354,
+      "lc_psnr": 13.431201814835719,
+      "derr": 1.6389031410217285,
+      "dc_cov": 0.9909485098064195
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 14,
+      "method": "pa3dm",
+      "hlc_psnr": 12.946880953138681,
+      "lc_psnr": 15.47682814374171,
+      "derr": 0.480827659368515,
+      "dc_cov": 0.9613852757007846
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 18,
+      "method": "open_loop",
+      "hlc_psnr": 10.999238400506412,
+      "lc_psnr": 17.414562386623334,
+      "derr": 0.27502214908599854,
+      "dc_cov": 0.7760407169649761
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 18,
+      "method": "kv_w2",
+      "hlc_psnr": 12.633822238237421,
+      "lc_psnr": 15.705080473581813,
+      "derr": 0.37336790561676025,
+      "dc_cov": 0.854027959532947
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 18,
+      "method": "kv_w5",
+      "hlc_psnr": 13.023904787288876,
+      "lc_psnr": 13.510531624948305,
+      "derr": 0.7803481817245483,
+      "dc_cov": 0.9628349961674159
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 18,
+      "method": "naive_overwrite",
+      "hlc_psnr": 11.127974722527611,
+      "lc_psnr": 11.229874138539913,
+      "derr": 1.5235873460769653,
+      "dc_cov": 0.9935236882099006
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 18,
+      "method": "naive_kalman",
+      "hlc_psnr": 12.779102197845111,
+      "lc_psnr": 13.088284402659806,
+      "derr": 1.879343032836914,
+      "dc_cov": 0.9944705664022054
+    },
+    {
+      "scene": "LivingRoom",
+      "gap": 18,
+      "method": "pa3dm",
+      "hlc_psnr": 12.836950707870315,
+      "lc_psnr": 15.274760397749043,
+      "derr": 0.49680253863334656,
+      "dc_cov": 0.962320685341552
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 2,
+      "method": "open_loop",
+      "hlc_psnr": 12.206980683177234,
+      "lc_psnr": 16.03295937088069,
+      "derr": 0.40438276529312134,
+      "dc_cov": 0.5899763119342669
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 2,
+      "method": "kv_w2",
+      "hlc_psnr": 13.287668497766422,
+      "lc_psnr": 15.02171946239856,
+      "derr": 0.5496654510498047,
+      "dc_cov": 0.9494337891151208
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 2,
+      "method": "kv_w5",
+      "hlc_psnr": 16.361345518691124,
+      "lc_psnr": 16.801913631360303,
+      "derr": 0.611294150352478,
+      "dc_cov": 0.9974105408377993
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 2,
+      "method": "naive_overwrite",
+      "hlc_psnr": 13.947154103614736,
+      "lc_psnr": 14.841942443779617,
+      "derr": 0.9029682874679565,
+      "dc_cov": 0.9320985639407002
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 2,
+      "method": "naive_kalman",
+      "hlc_psnr": 14.880118838005307,
+      "lc_psnr": 16.346143471688727,
+      "derr": 0.8820083141326904,
+      "dc_cov": 0.9332999818007356
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 2,
+      "method": "pa3dm",
+      "hlc_psnr": 15.925484588626716,
+      "lc_psnr": 18.539831778385718,
+      "derr": 0.5148634314537048,
+      "dc_cov": 0.909824939939132
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 4,
+      "method": "open_loop",
+      "hlc_psnr": 11.121691036475491,
+      "lc_psnr": 14.95753462098274,
+      "derr": 0.40312954783439636,
+      "dc_cov": 0.5899763119342669
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 4,
+      "method": "kv_w2",
+      "hlc_psnr": 11.649599883415963,
+      "lc_psnr": 13.911738222223446,
+      "derr": 0.5641376972198486,
+      "dc_cov": 0.7637901398130411
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 4,
+      "method": "kv_w5",
+      "hlc_psnr": 13.798365551918824,
+      "lc_psnr": 14.336907827642364,
+      "derr": 0.6748075485229492,
+      "dc_cov": 0.9975999481375739
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 4,
+      "method": "naive_overwrite",
+      "hlc_psnr": 12.986837257156555,
+      "lc_psnr": 13.596836409588406,
+      "derr": 1.0782220363616943,
+      "dc_cov": 0.9449019622847608
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 4,
+      "method": "naive_kalman",
+      "hlc_psnr": 13.781301636383233,
+      "lc_psnr": 14.98641105966971,
+      "derr": 1.036374807357788,
+      "dc_cov": 0.9465931153819842
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 4,
+      "method": "pa3dm",
+      "hlc_psnr": 14.909246713507166,
+      "lc_psnr": 17.06711196691901,
+      "derr": 0.5491061210632324,
+      "dc_cov": 0.9163025855212004
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 6,
+      "method": "open_loop",
+      "hlc_psnr": 11.4167431422438,
+      "lc_psnr": 15.249898557515255,
+      "derr": 0.3793635964393616,
+      "dc_cov": 0.5899763119342669
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 6,
+      "method": "kv_w2",
+      "hlc_psnr": 11.278011863147308,
+      "lc_psnr": 13.790877769565096,
+      "derr": 0.5051084160804749,
+      "dc_cov": 0.6612680036038187
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 6,
+      "method": "kv_w5",
+      "hlc_psnr": 12.060941393122635,
+      "lc_psnr": 13.34316224874093,
+      "derr": 0.7339982986450195,
+      "dc_cov": 0.8779907757909862
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 6,
+      "method": "naive_overwrite",
+      "hlc_psnr": 12.745221415857579,
+      "lc_psnr": 13.196427361044085,
+      "derr": 1.2247469425201416,
+      "dc_cov": 0.9519618596847272
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 6,
+      "method": "naive_kalman",
+      "hlc_psnr": 13.561527326620759,
+      "lc_psnr": 14.547438448014233,
+      "derr": 1.1169990301132202,
+      "dc_cov": 0.9491946960965056
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 6,
+      "method": "pa3dm",
+      "hlc_psnr": 14.649181315297612,
+      "lc_psnr": 16.54703099199604,
+      "derr": 0.5481774806976318,
+      "dc_cov": 0.9171349326493423
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 10,
+      "method": "open_loop",
+      "hlc_psnr": 10.814209110682606,
+      "lc_psnr": 14.65240875878154,
+      "derr": 0.3830919861793518,
+      "dc_cov": 0.5899763119342669
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 10,
+      "method": "kv_w2",
+      "hlc_psnr": 10.88069504340164,
+      "lc_psnr": 13.487384797203156,
+      "derr": 0.4729785919189453,
+      "dc_cov": 0.7896070274749871
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 10,
+      "method": "kv_w5",
+      "hlc_psnr": 11.302478752276773,
+      "lc_psnr": 13.177176632728413,
+      "derr": 0.8492765426635742,
+      "dc_cov": 0.8236036836898538
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 10,
+      "method": "naive_overwrite",
+      "hlc_psnr": 12.452510114174897,
+      "lc_psnr": 12.817264934968636,
+      "derr": 1.4741432666778564,
+      "dc_cov": 0.9572816492479503
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 10,
+      "method": "naive_kalman",
+      "hlc_psnr": 13.273269039784154,
+      "lc_psnr": 14.17411294320987,
+      "derr": 1.3455862998962402,
+      "dc_cov": 0.9545807441726963
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 10,
+      "method": "pa3dm",
+      "hlc_psnr": 14.723325440827761,
+      "lc_psnr": 16.235091260422713,
+      "derr": 0.5486332774162292,
+      "dc_cov": 0.9190845056123935
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 14,
+      "method": "open_loop",
+      "hlc_psnr": 11.550705731812736,
+      "lc_psnr": 15.382745372822736,
+      "derr": 0.3849111795425415,
+      "dc_cov": 0.5899763119342669
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 14,
+      "method": "kv_w2",
+      "hlc_psnr": 10.647377057719039,
+      "lc_psnr": 13.168794211436698,
+      "derr": 0.5566264390945435,
+      "dc_cov": 0.9456317638681
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 14,
+      "method": "kv_w5",
+      "hlc_psnr": 11.308323978732492,
+      "lc_psnr": 13.002727107042647,
+      "derr": 0.8624100089073181,
+      "dc_cov": 0.9957424905977792
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 14,
+      "method": "naive_overwrite",
+      "hlc_psnr": 11.818829013003675,
+      "lc_psnr": 12.156698712652425,
+      "derr": 2.0486514568328857,
+      "dc_cov": 0.9829329981112299
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 14,
+      "method": "naive_kalman",
+      "hlc_psnr": 12.546590830932791,
+      "lc_psnr": 13.383426025832462,
+      "derr": 1.720415472984314,
+      "dc_cov": 0.9771111809878944
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 14,
+      "method": "pa3dm",
+      "hlc_psnr": 13.753716041083162,
+      "lc_psnr": 15.259879772640888,
+      "derr": 0.5940582156181335,
+      "dc_cov": 0.934010269500722
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 18,
+      "method": "open_loop",
+      "hlc_psnr": 12.078064354572653,
+      "lc_psnr": 15.90589593091943,
+      "derr": 0.38364821672439575,
+      "dc_cov": 0.5899763119342669
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 18,
+      "method": "kv_w2",
+      "hlc_psnr": 11.288677946689244,
+      "lc_psnr": 13.784418901736224,
+      "derr": 0.5118997693061829,
+      "dc_cov": 0.6607614759442348
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 18,
+      "method": "kv_w5",
+      "hlc_psnr": 10.94767841029958,
+      "lc_psnr": 12.616679702576011,
+      "derr": 1.2359815835952759,
+      "dc_cov": 0.89488565505551
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 18,
+      "method": "naive_overwrite",
+      "hlc_psnr": 11.692954683058677,
+      "lc_psnr": 12.029926190234068,
+      "derr": 2.3270275592803955,
+      "dc_cov": 0.988548407041141
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 18,
+      "method": "naive_kalman",
+      "hlc_psnr": 12.49042973490397,
+      "lc_psnr": 13.17279994150774,
+      "derr": 1.9313150644302368,
+      "dc_cov": 0.9816455990306611
+    },
+    {
+      "scene": "MultiRoom",
+      "gap": 18,
+      "method": "pa3dm",
+      "hlc_psnr": 13.666556286882479,
+      "lc_psnr": 15.03333769842831,
+      "derr": 0.6093773245811462,
+      "dc_cov": 0.9355814230407999
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 2,
+      "method": "open_loop",
+      "hlc_psnr": 11.511119093398545,
+      "lc_psnr": 15.836179228843946,
+      "derr": 0.314382404088974,
+      "dc_cov": 0.6346472747864584
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 2,
+      "method": "kv_w2",
+      "hlc_psnr": 14.648531237998572,
+      "lc_psnr": 15.953153965680029,
+      "derr": 0.3743736147880554,
+      "dc_cov": 0.975287112381646
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 2,
+      "method": "kv_w5",
+      "hlc_psnr": 16.699114625491326,
+      "lc_psnr": 17.599871066371676,
+      "derr": 0.46706199645996094,
+      "dc_cov": 0.9999999999999998
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 2,
+      "method": "naive_overwrite",
+      "hlc_psnr": 14.616725631823035,
+      "lc_psnr": 15.348329587398533,
+      "derr": 0.6590636372566223,
+      "dc_cov": 0.9245365291197172
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 2,
+      "method": "naive_kalman",
+      "hlc_psnr": 15.564651456360396,
+      "lc_psnr": 16.78807195970765,
+      "derr": 0.6638926863670349,
+      "dc_cov": 0.928727759097439
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 2,
+      "method": "pa3dm",
+      "hlc_psnr": 15.337560014299408,
+      "lc_psnr": 18.185686496987948,
+      "derr": 0.4322836697101593,
+      "dc_cov": 0.9028070095056491
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 4,
+      "method": "open_loop",
+      "hlc_psnr": 11.32668317364294,
+      "lc_psnr": 15.653200935718989,
+      "derr": 0.30470898747444153,
+      "dc_cov": 0.6346472747864584
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 4,
+      "method": "kv_w2",
+      "hlc_psnr": 12.033038295334586,
+      "lc_psnr": 14.633130134929374,
+      "derr": 0.4176107347011566,
+      "dc_cov": 0.6773820581988376
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 4,
+      "method": "kv_w5",
+      "hlc_psnr": 15.504927667384942,
+      "lc_psnr": 15.47902069175338,
+      "derr": 0.5017076730728149,
+      "dc_cov": 0.9999999999999998
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 4,
+      "method": "naive_overwrite",
+      "hlc_psnr": 14.128149778641825,
+      "lc_psnr": 14.509587959344952,
+      "derr": 0.7572925090789795,
+      "dc_cov": 0.9314726860971958
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 4,
+      "method": "naive_kalman",
+      "hlc_psnr": 15.1506063143947,
+      "lc_psnr": 15.897877974638865,
+      "derr": 0.7617431282997131,
+      "dc_cov": 0.9350656018717161
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 4,
+      "method": "pa3dm",
+      "hlc_psnr": 15.283698403500967,
+      "lc_psnr": 17.440749473175273,
+      "derr": 0.4536997973918915,
+      "dc_cov": 0.9082947332142295
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 6,
+      "method": "open_loop",
+      "hlc_psnr": 11.341358594747948,
+      "lc_psnr": 15.668610801246771,
+      "derr": 0.3086061477661133,
+      "dc_cov": 0.6346472747864584
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 6,
+      "method": "kv_w2",
+      "hlc_psnr": 11.99726243517613,
+      "lc_psnr": 14.734231573646193,
+      "derr": 0.3705211281776428,
+      "dc_cov": 0.6481056883822509
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 6,
+      "method": "kv_w5",
+      "hlc_psnr": 12.799123664039609,
+      "lc_psnr": 14.461748291193189,
+      "derr": 0.5237721800804138,
+      "dc_cov": 0.8041127658138363
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 6,
+      "method": "naive_overwrite",
+      "hlc_psnr": 14.144494519267287,
+      "lc_psnr": 14.3365666467769,
+      "derr": 0.8141850233078003,
+      "dc_cov": 0.9331176442219544
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 6,
+      "method": "naive_kalman",
+      "hlc_psnr": 15.095646097983737,
+      "lc_psnr": 15.697207240895013,
+      "derr": 0.8396987318992615,
+      "dc_cov": 0.9381688369586332
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 6,
+      "method": "pa3dm",
+      "hlc_psnr": 15.264539673140616,
+      "lc_psnr": 17.161788731242964,
+      "derr": 0.46079179644584656,
+      "dc_cov": 0.9086862359769106
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 10,
+      "method": "open_loop",
+      "hlc_psnr": 11.294642022895463,
+      "lc_psnr": 15.622457564280891,
+      "derr": 0.30964601039886475,
+      "dc_cov": 0.6346472747864584
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 10,
+      "method": "kv_w2",
+      "hlc_psnr": 11.875157707717383,
+      "lc_psnr": 14.51439510972021,
+      "derr": 0.4156954288482666,
+      "dc_cov": 0.6813362821094171
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 10,
+      "method": "kv_w5",
+      "hlc_psnr": 11.969983384491865,
+      "lc_psnr": 14.145033444521998,
+      "derr": 0.549020528793335,
+      "dc_cov": 0.6907125318750922
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 10,
+      "method": "naive_overwrite",
+      "hlc_psnr": 14.063210513793095,
+      "lc_psnr": 14.156594478654451,
+      "derr": 0.9646840691566467,
+      "dc_cov": 0.9378646094504288
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 10,
+      "method": "naive_kalman",
+      "hlc_psnr": 14.841670526727604,
+      "lc_psnr": 15.377044367647542,
+      "derr": 0.9869966506958008,
+      "dc_cov": 0.9419107568294478
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 10,
+      "method": "pa3dm",
+      "hlc_psnr": 15.161004455542065,
+      "lc_psnr": 16.98440890793,
+      "derr": 0.4686695635318756,
+      "dc_cov": 0.9101353233040532
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 14,
+      "method": "open_loop",
+      "hlc_psnr": 12.137721076196879,
+      "lc_psnr": 16.455853312666722,
+      "derr": 0.30825239419937134,
+      "dc_cov": 0.6346472747864584
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 14,
+      "method": "kv_w2",
+      "hlc_psnr": 12.55316495906397,
+      "lc_psnr": 14.588844271372718,
+      "derr": 0.40260881185531616,
+      "dc_cov": 0.9749060311570005
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 14,
+      "method": "kv_w5",
+      "hlc_psnr": 12.806096225806545,
+      "lc_psnr": 14.099886238511395,
+      "derr": 0.5274466276168823,
+      "dc_cov": 0.9999512098307415
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 14,
+      "method": "naive_overwrite",
+      "hlc_psnr": 13.084716227378461,
+      "lc_psnr": 13.180408287721775,
+      "derr": 1.2744988203048706,
+      "dc_cov": 0.9721858122163533
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 14,
+      "method": "naive_kalman",
+      "hlc_psnr": 14.082048097769011,
+      "lc_psnr": 14.475548775320632,
+      "derr": 1.375283122062683,
+      "dc_cov": 0.9733262974567036
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 14,
+      "method": "pa3dm",
+      "hlc_psnr": 14.927393645380215,
+      "lc_psnr": 16.318392038886852,
+      "derr": 0.4905792772769928,
+      "dc_cov": 0.9349487939381028
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 18,
+      "method": "open_loop",
+      "hlc_psnr": 10.995727785390168,
+      "lc_psnr": 15.325979072610004,
+      "derr": 0.3225930333137512,
+      "dc_cov": 0.6346472747864584
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 18,
+      "method": "kv_w2",
+      "hlc_psnr": 11.602504301266514,
+      "lc_psnr": 14.442200173599291,
+      "derr": 0.3820967972278595,
+      "dc_cov": 0.6504672742313694
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 18,
+      "method": "kv_w5",
+      "hlc_psnr": 11.80730144159737,
+      "lc_psnr": 13.530681427256361,
+      "derr": 0.7654589414596558,
+      "dc_cov": 0.8225762795630057
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 18,
+      "method": "naive_overwrite",
+      "hlc_psnr": 12.933376465728672,
+      "lc_psnr": 12.970576846248061,
+      "derr": 1.5168246030807495,
+      "dc_cov": 0.9754673971989622
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 18,
+      "method": "naive_kalman",
+      "hlc_psnr": 13.768222614546135,
+      "lc_psnr": 14.193509955260346,
+      "derr": 1.599433422088623,
+      "dc_cov": 0.9781785444063549
+    },
+    {
+      "scene": "LongCorridor",
+      "gap": 18,
+      "method": "pa3dm",
+      "hlc_psnr": 14.501915115590576,
+      "lc_psnr": 15.969564290906899,
+      "derr": 0.5075710415840149,
+      "dc_cov": 0.9368790159946491
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 2,
+      "method": "open_loop",
+      "hlc_psnr": 11.80843477147924,
+      "lc_psnr": 20.48466199891296,
+      "derr": 0.5820937752723694,
+      "dc_cov": 0.8700335730058801
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 2,
+      "method": "kv_w2",
+      "hlc_psnr": 14.696604929286217,
+      "lc_psnr": 17.688633910476515,
+      "derr": 0.7263990044593811,
+      "dc_cov": 0.9825754514725007
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 2,
+      "method": "kv_w5",
+      "hlc_psnr": 17.381256723859327,
+      "lc_psnr": 17.90491511470136,
+      "derr": 0.870412290096283,
+      "dc_cov": 0.9999999999999998
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 2,
+      "method": "naive_overwrite",
+      "hlc_psnr": 16.881655495117677,
+      "lc_psnr": 17.55314083539486,
+      "derr": 1.141836166381836,
+      "dc_cov": 0.9945661371343524
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 2,
+      "method": "naive_kalman",
+      "hlc_psnr": 17.48418141829428,
+      "lc_psnr": 18.98068667785016,
+      "derr": 1.1049790382385254,
+      "dc_cov": 0.9958400113602282
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 2,
+      "method": "pa3dm",
+      "hlc_psnr": 17.81727169022187,
+      "lc_psnr": 21.206463689483044,
+      "derr": 0.7073199152946472,
+      "dc_cov": 0.992984326444616
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 4,
+      "method": "open_loop",
+      "hlc_psnr": 12.296894087330493,
+      "lc_psnr": 20.954510959885965,
+      "derr": 0.560184895992279,
+      "dc_cov": 0.8700335730058801
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 4,
+      "method": "kv_w2",
+      "hlc_psnr": 12.692842442027368,
+      "lc_psnr": 17.134522613424373,
+      "derr": 0.6906998753547668,
+      "dc_cov": 0.9343004124136225
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 4,
+      "method": "kv_w5",
+      "hlc_psnr": 15.318114342470516,
+      "lc_psnr": 15.43683418208406,
+      "derr": 0.8996710181236267,
+      "dc_cov": 0.9999999999999998
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 4,
+      "method": "naive_overwrite",
+      "hlc_psnr": 15.877054043998324,
+      "lc_psnr": 16.001436622159936,
+      "derr": 1.253480076789856,
+      "dc_cov": 0.9951155928380603
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 4,
+      "method": "naive_kalman",
+      "hlc_psnr": 16.445389329824366,
+      "lc_psnr": 17.271036556725264,
+      "derr": 1.2049154043197632,
+      "dc_cov": 0.9961966787271441
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 4,
+      "method": "pa3dm",
+      "hlc_psnr": 17.208397072817185,
+      "lc_psnr": 19.515674888623952,
+      "derr": 0.7180520296096802,
+      "dc_cov": 0.9932662838567096
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 6,
+      "method": "open_loop",
+      "hlc_psnr": 11.366587467656009,
+      "lc_psnr": 20.059859756519806,
+      "derr": 0.5755265951156616,
+      "dc_cov": 0.8700335730058801
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 6,
+      "method": "kv_w2",
+      "hlc_psnr": 12.974450211628813,
+      "lc_psnr": 17.377611021045585,
+      "derr": 0.6791573166847229,
+      "dc_cov": 0.9089681396108595
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 6,
+      "method": "kv_w5",
+      "hlc_psnr": 13.188315867921093,
+      "lc_psnr": 14.874242336218293,
+      "derr": 0.9488801956176758,
+      "dc_cov": 0.966545604678856
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 6,
+      "method": "naive_overwrite",
+      "hlc_psnr": 15.471793881350074,
+      "lc_psnr": 15.200293269414022,
+      "derr": 1.4011346101760864,
+      "dc_cov": 0.995334683990755
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 6,
+      "method": "naive_kalman",
+      "hlc_psnr": 16.063564839968784,
+      "lc_psnr": 16.36048158423669,
+      "derr": 1.3521016836166382,
+      "dc_cov": 0.9965223290237157
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 6,
+      "method": "pa3dm",
+      "hlc_psnr": 17.288674606892826,
+      "lc_psnr": 18.74471938541034,
+      "derr": 0.7434927225112915,
+      "dc_cov": 0.9934870812336811
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 10,
+      "method": "open_loop",
+      "hlc_psnr": 10.955284929520124,
+      "lc_psnr": 19.664597800998234,
+      "derr": 0.5799234509468079,
+      "dc_cov": 0.8700335730058801
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 10,
+      "method": "kv_w2",
+      "hlc_psnr": 12.912890008523764,
+      "lc_psnr": 17.417693954102617,
+      "derr": 0.6750057935714722,
+      "dc_cov": 0.9295064813081639
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 10,
+      "method": "kv_w5",
+      "hlc_psnr": 12.669351396163142,
+      "lc_psnr": 15.22054034229669,
+      "derr": 0.995478630065918,
+      "dc_cov": 0.9470945771832279
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 10,
+      "method": "naive_overwrite",
+      "hlc_psnr": 14.989273169000974,
+      "lc_psnr": 14.236898472498126,
+      "derr": 1.6211434602737427,
+      "dc_cov": 0.9962435356261055
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 10,
+      "method": "naive_kalman",
+      "hlc_psnr": 15.386878933646086,
+      "lc_psnr": 15.213709299809848,
+      "derr": 1.5709861516952515,
+      "dc_cov": 0.9970177184928152
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 10,
+      "method": "pa3dm",
+      "hlc_psnr": 16.440865299162542,
+      "lc_psnr": 17.773948099619595,
+      "derr": 0.7619467973709106,
+      "dc_cov": 0.9938574776157789
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 14,
+      "method": "open_loop",
+      "hlc_psnr": 12.0372472810144,
+      "lc_psnr": 20.706002158004768,
+      "derr": 0.5509562492370605,
+      "dc_cov": 0.8700335730058801
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 14,
+      "method": "kv_w2",
+      "hlc_psnr": 13.298488926312215,
+      "lc_psnr": 17.220145709904045,
+      "derr": 0.6891071796417236,
+      "dc_cov": 0.9833078386996386
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 14,
+      "method": "kv_w5",
+      "hlc_psnr": 13.073175092136314,
+      "lc_psnr": 14.841479262872046,
+      "derr": 0.9856072664260864,
+      "dc_cov": 0.9999999999999998
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 14,
+      "method": "naive_overwrite",
+      "hlc_psnr": 13.899694927919402,
+      "lc_psnr": 13.35357109617008,
+      "derr": 1.829883098602295,
+      "dc_cov": 0.9983924411654437
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 14,
+      "method": "naive_kalman",
+      "hlc_psnr": 14.41370512363047,
+      "lc_psnr": 14.283958345105702,
+      "derr": 1.8208661079406738,
+      "dc_cov": 0.9985771835998503
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 14,
+      "method": "pa3dm",
+      "hlc_psnr": 16.28466079226103,
+      "lc_psnr": 17.260807862923958,
+      "derr": 0.769635021686554,
+      "dc_cov": 0.9958210199820715
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 18,
+      "method": "open_loop",
+      "hlc_psnr": 12.558517173361514,
+      "lc_psnr": 21.20315416252126,
+      "derr": 0.5570189952850342,
+      "dc_cov": 0.8700335730058801
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 18,
+      "method": "kv_w2",
+      "hlc_psnr": 13.276388727382303,
+      "lc_psnr": 17.60869791163645,
+      "derr": 0.6551048159599304,
+      "dc_cov": 0.9101912752972385
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 18,
+      "method": "kv_w5",
+      "hlc_psnr": 12.304635190288554,
+      "lc_psnr": 14.245792417745484,
+      "derr": 1.0324100255966187,
+      "dc_cov": 0.9634843867488452
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 18,
+      "method": "naive_overwrite",
+      "hlc_psnr": 13.608457104487817,
+      "lc_psnr": 12.942599080652094,
+      "derr": 2.008803367614746,
+      "dc_cov": 0.9986741719555785
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 18,
+      "method": "naive_kalman",
+      "hlc_psnr": 14.138712684551276,
+      "lc_psnr": 13.808365804008648,
+      "derr": 2.014655113220215,
+      "dc_cov": 0.9987111609405297
+    },
+    {
+      "scene": "AtriumHall",
+      "gap": 18,
+      "method": "pa3dm",
+      "hlc_psnr": 15.989541509987228,
+      "lc_psnr": 16.914983417315078,
+      "derr": 0.7912764549255371,
+      "dc_cov": 0.995721851224686
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 2,
+      "method": "open_loop",
+      "hlc_psnr": 11.788972752610974,
+      "lc_psnr": 15.235127776098352,
+      "derr": 2.821955919265747,
+      "dc_cov": 0.551505070266649
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 2,
+      "method": "kv_w2",
+      "hlc_psnr": 14.411009916481106,
+      "lc_psnr": 17.120133596011083,
+      "derr": 12.769102096557617,
+      "dc_cov": 0.9008152949176644
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 2,
+      "method": "kv_w5",
+      "hlc_psnr": 16.80962918222231,
+      "lc_psnr": 19.124388434666603,
+      "derr": 14.661945343017578,
+      "dc_cov": 0.9740678989613364
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 2,
+      "method": "naive_overwrite",
+      "hlc_psnr": 14.752339933829717,
+      "lc_psnr": 17.027080098090963,
+      "derr": 14.89541244506836,
+      "dc_cov": 0.881568960118244
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 2,
+      "method": "naive_kalman",
+      "hlc_psnr": 15.041523640883202,
+      "lc_psnr": 17.693856768527553,
+      "derr": 14.560789108276367,
+      "dc_cov": 0.8766106907866271
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 2,
+      "method": "pa3dm",
+      "hlc_psnr": 12.828139754437185,
+      "lc_psnr": 16.180576242596295,
+      "derr": 4.0167670249938965,
+      "dc_cov": 0.6635698994477691
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 4,
+      "method": "open_loop",
+      "hlc_psnr": 10.962112644989775,
+      "lc_psnr": 14.41452404695882,
+      "derr": 2.8192951679229736,
+      "dc_cov": 0.551505070266649
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 4,
+      "method": "kv_w2",
+      "hlc_psnr": 12.36765744079568,
+      "lc_psnr": 15.362686550744996,
+      "derr": 12.252689361572266,
+      "dc_cov": 0.774622715504915
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 4,
+      "method": "kv_w5",
+      "hlc_psnr": 15.37984573064021,
+      "lc_psnr": 17.381335452439572,
+      "derr": 16.009824752807617,
+      "dc_cov": 0.9900024334019273
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 4,
+      "method": "naive_overwrite",
+      "hlc_psnr": 14.026459750212727,
+      "lc_psnr": 16.21201620985906,
+      "derr": 16.37706756591797,
+      "dc_cov": 0.9127602937186485
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 4,
+      "method": "naive_kalman",
+      "hlc_psnr": 14.19405064939211,
+      "lc_psnr": 16.793880111901448,
+      "derr": 16.03919792175293,
+      "dc_cov": 0.9035016744154518
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 4,
+      "method": "pa3dm",
+      "hlc_psnr": 11.762873855134078,
+      "lc_psnr": 15.069324250281092,
+      "derr": 4.097054958343506,
+      "dc_cov": 0.6657657077694743
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 6,
+      "method": "open_loop",
+      "hlc_psnr": 11.43178702824407,
+      "lc_psnr": 14.880179320065,
+      "derr": 2.7761144638061523,
+      "dc_cov": 0.551505070266649
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 6,
+      "method": "kv_w2",
+      "hlc_psnr": 11.964078850054936,
+      "lc_psnr": 15.02274247821858,
+      "derr": 12.321002960205078,
+      "dc_cov": 0.7590930261822779
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 6,
+      "method": "kv_w5",
+      "hlc_psnr": 12.987222340265562,
+      "lc_psnr": 15.54402801332921,
+      "derr": 16.255224227905273,
+      "dc_cov": 0.8795217075389621
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 6,
+      "method": "naive_overwrite",
+      "hlc_psnr": 13.781798674995274,
+      "lc_psnr": 15.886085166306644,
+      "derr": 17.26426124572754,
+      "dc_cov": 0.9300181574498814
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 6,
+      "method": "naive_kalman",
+      "hlc_psnr": 13.955823311142488,
+      "lc_psnr": 16.460712203110354,
+      "derr": 16.89299774169922,
+      "dc_cov": 0.9197985749800821
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 6,
+      "method": "pa3dm",
+      "hlc_psnr": 12.351402984108367,
+      "lc_psnr": 15.584094304178532,
+      "derr": 4.147486686706543,
+      "dc_cov": 0.6673640703526273
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 10,
+      "method": "open_loop",
+      "hlc_psnr": 11.346959523052252,
+      "lc_psnr": 14.796374975162383,
+      "derr": 2.7909884452819824,
+      "dc_cov": 0.551505070266649
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 10,
+      "method": "kv_w2",
+      "hlc_psnr": 11.838649336175504,
+      "lc_psnr": 14.86211764347346,
+      "derr": 12.834636688232422,
+      "dc_cov": 0.8042343369125999
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 10,
+      "method": "kv_w5",
+      "hlc_psnr": 12.559590557932736,
+      "lc_psnr": 15.088650591139194,
+      "derr": 17.20939826965332,
+      "dc_cov": 0.877976577496026
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 10,
+      "method": "naive_overwrite",
+      "hlc_psnr": 13.201363697050628,
+      "lc_psnr": 15.21431634999066,
+      "derr": 18.578510284423828,
+      "dc_cov": 0.9465050262429721
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 10,
+      "method": "naive_kalman",
+      "hlc_psnr": 13.374089954169552,
+      "lc_psnr": 15.828107465111295,
+      "derr": 18.284543991088867,
+      "dc_cov": 0.9384878482186991
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 10,
+      "method": "pa3dm",
+      "hlc_psnr": 12.08958725997741,
+      "lc_psnr": 15.271290885915969,
+      "derr": 4.196072101593018,
+      "dc_cov": 0.6681715719614433
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 14,
+      "method": "open_loop",
+      "hlc_psnr": 11.27646205332528,
+      "lc_psnr": 14.726320754283757,
+      "derr": 2.896336078643799,
+      "dc_cov": 0.551505070266649
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 14,
+      "method": "kv_w2",
+      "hlc_psnr": 11.365820600165966,
+      "lc_psnr": 14.372892670090124,
+      "derr": 14.29256534576416,
+      "dc_cov": 0.9272715315279223
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 14,
+      "method": "kv_w5",
+      "hlc_psnr": 12.406055621805445,
+      "lc_psnr": 14.835992349375143,
+      "derr": 18.850936889648438,
+      "dc_cov": 0.9998438947404391
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 14,
+      "method": "naive_overwrite",
+      "hlc_psnr": 12.693432541978819,
+      "lc_psnr": 14.738738237754948,
+      "derr": 20.092756271362305,
+      "dc_cov": 0.9694049898769603
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 14,
+      "method": "naive_kalman",
+      "hlc_psnr": 13.047420391276226,
+      "lc_psnr": 15.454794664751317,
+      "derr": 19.882070541381836,
+      "dc_cov": 0.9647293643209882
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 14,
+      "method": "pa3dm",
+      "hlc_psnr": 12.089060783274835,
+      "lc_psnr": 15.230664649559149,
+      "derr": 4.511813640594482,
+      "dc_cov": 0.6887865805502869
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 18,
+      "method": "open_loop",
+      "hlc_psnr": 11.515770568263886,
+      "lc_psnr": 14.963780021960432,
+      "derr": 2.812230110168457,
+      "dc_cov": 0.551505070266649
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 18,
+      "method": "kv_w2",
+      "hlc_psnr": 10.85206370729551,
+      "lc_psnr": 13.971369671227842,
+      "derr": 13.168689727783203,
+      "dc_cov": 0.7777425861446765
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 18,
+      "method": "kv_w5",
+      "hlc_psnr": 11.7541490109626,
+      "lc_psnr": 14.286902257561067,
+      "derr": 19.46120834350586,
+      "dc_cov": 0.9091951107209753
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 18,
+      "method": "naive_overwrite",
+      "hlc_psnr": 12.62985961928305,
+      "lc_psnr": 14.608649756219961,
+      "derr": 21.354434967041016,
+      "dc_cov": 0.9783114117085363
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 18,
+      "method": "naive_kalman",
+      "hlc_psnr": 12.824658446514883,
+      "lc_psnr": 15.210031200239346,
+      "derr": 21.377954483032227,
+      "dc_cov": 0.9778916215166817
+    },
+    {
+      "scene": "Courtyard",
+      "gap": 18,
+      "method": "pa3dm",
+      "hlc_psnr": 12.21607076486427,
+      "lc_psnr": 15.321449869984118,
+      "derr": 4.523250102996826,
+      "dc_cov": 0.6904428749793872
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 2,
+      "method": "open_loop",
+      "hlc_psnr": 12.089528162237166,
+      "lc_psnr": 17.51266649676906,
+      "derr": 0.33396822214126587,
+      "dc_cov": 0.7182351830270924
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 2,
+      "method": "kv_w2",
+      "hlc_psnr": 14.234720187307477,
+      "lc_psnr": 16.10455576910179,
+      "derr": 0.4434422254562378,
+      "dc_cov": 0.9714827509289192
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 2,
+      "method": "kv_w5",
+      "hlc_psnr": 16.663041954879457,
+      "lc_psnr": 17.274441829251547,
+      "derr": 0.505079984664917,
+      "dc_cov": 0.9999860599516404
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 2,
+      "method": "naive_overwrite",
+      "hlc_psnr": 13.789392918507971,
+      "lc_psnr": 15.077206303260526,
+      "derr": 0.8473045825958252,
+      "dc_cov": 0.9536475635201496
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 2,
+      "method": "naive_kalman",
+      "hlc_psnr": 15.18320069935852,
+      "lc_psnr": 17.166258736612736,
+      "derr": 0.8306467533111572,
+      "dc_cov": 0.955656580715939
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 2,
+      "method": "pa3dm",
+      "hlc_psnr": 15.213734768442071,
+      "lc_psnr": 19.173383056963292,
+      "derr": 0.46025705337524414,
+      "dc_cov": 0.921360458998612
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 4,
+      "method": "open_loop",
+      "hlc_psnr": 11.10968599941782,
+      "lc_psnr": 16.54758123278739,
+      "derr": 0.33084815740585327,
+      "dc_cov": 0.7182351830270924
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 4,
+      "method": "kv_w2",
+      "hlc_psnr": 11.940809742215814,
+      "lc_psnr": 14.577850749744634,
+      "derr": 0.5055077075958252,
+      "dc_cov": 0.8285164583942355
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 4,
+      "method": "kv_w5",
+      "hlc_psnr": 14.69800066763634,
+      "lc_psnr": 14.661489563251353,
+      "derr": 0.5537706613540649,
+      "dc_cov": 0.9999874542550873
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 4,
+      "method": "naive_overwrite",
+      "hlc_psnr": 12.8173083727743,
+      "lc_psnr": 13.821346064866859,
+      "derr": 1.0371894836425781,
+      "dc_cov": 0.9630295936109949
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 4,
+      "method": "naive_kalman",
+      "hlc_psnr": 14.454440306010724,
+      "lc_psnr": 15.907246704696028,
+      "derr": 0.9974802732467651,
+      "dc_cov": 0.9669862227397485
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 4,
+      "method": "pa3dm",
+      "hlc_psnr": 13.985726562148425,
+      "lc_psnr": 17.288459517729496,
+      "derr": 0.4957689046859741,
+      "dc_cov": 0.9300141149236201
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 6,
+      "method": "open_loop",
+      "hlc_psnr": 11.406821816105275,
+      "lc_psnr": 16.840556329335076,
+      "derr": 0.33439159393310547,
+      "dc_cov": 0.7182351830270924
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 6,
+      "method": "kv_w2",
+      "hlc_psnr": 12.027492521987735,
+      "lc_psnr": 14.798188606392024,
+      "derr": 0.4747767448425293,
+      "dc_cov": 0.7930715671579753
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 6,
+      "method": "kv_w5",
+      "hlc_psnr": 12.659551697969016,
+      "lc_psnr": 13.801087702193835,
+      "derr": 0.7000240683555603,
+      "dc_cov": 0.9210457656276401
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 6,
+      "method": "naive_overwrite",
+      "hlc_psnr": 12.627205381477857,
+      "lc_psnr": 13.292445867099223,
+      "derr": 1.1940754652023315,
+      "dc_cov": 0.9687356712389676
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 6,
+      "method": "naive_kalman",
+      "hlc_psnr": 14.199872034654925,
+      "lc_psnr": 15.40089092335096,
+      "derr": 1.1785446405410767,
+      "dc_cov": 0.9720252479159174
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 6,
+      "method": "pa3dm",
+      "hlc_psnr": 13.744482292555656,
+      "lc_psnr": 16.743826164018934,
+      "derr": 0.5035791397094727,
+      "dc_cov": 0.9318053812256084
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 10,
+      "method": "open_loop",
+      "hlc_psnr": 11.613811844497574,
+      "lc_psnr": 17.044227610234877,
+      "derr": 0.3453689217567444,
+      "dc_cov": 0.7182351830270924
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 10,
+      "method": "kv_w2",
+      "hlc_psnr": 12.216195419281707,
+      "lc_psnr": 14.827526817692792,
+      "derr": 0.45303937792778015,
+      "dc_cov": 0.8381772099106894
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 10,
+      "method": "kv_w5",
+      "hlc_psnr": 12.20442597392685,
+      "lc_psnr": 13.80243677444303,
+      "derr": 0.9507656097412109,
+      "dc_cov": 0.869558648457048
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 10,
+      "method": "naive_overwrite",
+      "hlc_psnr": 12.110153158150428,
+      "lc_psnr": 12.673584840561322,
+      "derr": 1.5521081686019897,
+      "dc_cov": 0.9759193939684692
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 10,
+      "method": "naive_kalman",
+      "hlc_psnr": 13.61715093098467,
+      "lc_psnr": 14.55101532646289,
+      "derr": 1.5267974138259888,
+      "dc_cov": 0.9796314581107401
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 10,
+      "method": "pa3dm",
+      "hlc_psnr": 13.683199011300019,
+      "lc_psnr": 16.25670700979812,
+      "derr": 0.5292004346847534,
+      "dc_cov": 0.9338364345020178
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 14,
+      "method": "open_loop",
+      "hlc_psnr": 11.107409420944744,
+      "lc_psnr": 16.54559994555211,
+      "derr": 0.33039650321006775,
+      "dc_cov": 0.7182351830270924
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 14,
+      "method": "kv_w2",
+      "hlc_psnr": 12.319702993749793,
+      "lc_psnr": 14.971299053135255,
+      "derr": 0.4451976418495178,
+      "dc_cov": 0.9694967044145852
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 14,
+      "method": "kv_w5",
+      "hlc_psnr": 12.525495113024562,
+      "lc_psnr": 13.537074049024525,
+      "derr": 0.8371694087982178,
+      "dc_cov": 0.9998136793183556
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 14,
+      "method": "naive_overwrite",
+      "hlc_psnr": 11.453836061832959,
+      "lc_psnr": 11.959155663074725,
+      "derr": 1.9509119987487793,
+      "dc_cov": 0.9920802443477863
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 14,
+      "method": "naive_kalman",
+      "hlc_psnr": 13.083443685157249,
+      "lc_psnr": 13.926320324244713,
+      "derr": 1.9783185720443726,
+      "dc_cov": 0.99394617695158
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 14,
+      "method": "pa3dm",
+      "hlc_psnr": 13.611713375098212,
+      "lc_psnr": 15.935966180114544,
+      "derr": 0.5388224124908447,
+      "dc_cov": 0.9526541263500129
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 18,
+      "method": "open_loop",
+      "hlc_psnr": 11.193695848369611,
+      "lc_psnr": 16.630139183791908,
+      "derr": 0.34040382504463196,
+      "dc_cov": 0.7182351830270924
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 18,
+      "method": "kv_w2",
+      "hlc_psnr": 12.200213036901015,
+      "lc_psnr": 14.911612559809047,
+      "derr": 0.4772249758243561,
+      "dc_cov": 0.7901812918935285
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 18,
+      "method": "kv_w5",
+      "hlc_psnr": 12.173833643901377,
+      "lc_psnr": 13.205644183315597,
+      "derr": 1.3212096691131592,
+      "dc_cov": 0.927496457761656
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 18,
+      "method": "naive_overwrite",
+      "hlc_psnr": 11.280751501613032,
+      "lc_psnr": 11.703990931067434,
+      "derr": 2.2097342014312744,
+      "dc_cov": 0.9944662642435504
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 18,
+      "method": "naive_kalman",
+      "hlc_psnr": 12.768438447997,
+      "lc_psnr": 13.614699449999485,
+      "derr": 2.23826003074646,
+      "dc_cov": 0.995837758417313
+    },
+    {
+      "scene": "KitchenDining",
+      "gap": 18,
+      "method": "pa3dm",
+      "hlc_psnr": 13.463423444444192,
+      "lc_psnr": 15.646701373987968,
+      "derr": 0.5632918477058411,
+      "dc_cov": 0.9548146198198716
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 2,
+      "method": "open_loop",
+      "hlc_psnr": 12.281097735440811,
+      "lc_psnr": 13.598420755812278,
+      "derr": 0.39515796303749084,
+      "dc_cov": 0.26347700128678564
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 2,
+      "method": "kv_w2",
+      "hlc_psnr": 14.983695205639107,
+      "lc_psnr": 15.760367917759924,
+      "derr": 0.5999118685722351,
+      "dc_cov": 0.9334697442196458
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 2,
+      "method": "kv_w5",
+      "hlc_psnr": 18.435152739626638,
+      "lc_psnr": 18.1478688158619,
+      "derr": 0.6945722103118896,
+      "dc_cov": 0.9996367173056999
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 2,
+      "method": "naive_overwrite",
+      "hlc_psnr": 15.110427589571845,
+      "lc_psnr": 15.610911000876326,
+      "derr": 0.9859824776649475,
+      "dc_cov": 0.9302975332606502
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 2,
+      "method": "naive_kalman",
+      "hlc_psnr": 16.755675845396624,
+      "lc_psnr": 17.28280387971928,
+      "derr": 0.9786216020584106,
+      "dc_cov": 0.9333372302428301
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 2,
+      "method": "pa3dm",
+      "hlc_psnr": 17.63207761429944,
+      "lc_psnr": 18.455341445688028,
+      "derr": 0.5158982872962952,
+      "dc_cov": 0.892391056984783
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 4,
+      "method": "open_loop",
+      "hlc_psnr": 11.921769974997712,
+      "lc_psnr": 13.239759279985744,
+      "derr": 0.39578673243522644,
+      "dc_cov": 0.26347700128678564
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 4,
+      "method": "kv_w2",
+      "hlc_psnr": 13.171290943709845,
+      "lc_psnr": 13.935021962043148,
+      "derr": 0.6563516855239868,
+      "dc_cov": 0.6061999243225942
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 4,
+      "method": "kv_w5",
+      "hlc_psnr": 15.760449576181202,
+      "lc_psnr": 15.319939829804198,
+      "derr": 0.7561076283454895,
+      "dc_cov": 0.9997535529362928
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 4,
+      "method": "naive_overwrite",
+      "hlc_psnr": 14.104961773480424,
+      "lc_psnr": 14.260444522478128,
+      "derr": 1.1461060047149658,
+      "dc_cov": 0.9439288103955897
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 4,
+      "method": "naive_kalman",
+      "hlc_psnr": 15.735568191979624,
+      "lc_psnr": 15.829615378400426,
+      "derr": 1.1436725854873657,
+      "dc_cov": 0.9445374359600136
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 4,
+      "method": "pa3dm",
+      "hlc_psnr": 16.76105341553988,
+      "lc_psnr": 17.165531527662512,
+      "derr": 0.537896990776062,
+      "dc_cov": 0.90203394743118
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 6,
+      "method": "open_loop",
+      "hlc_psnr": 12.252704176241572,
+      "lc_psnr": 13.569838620967477,
+      "derr": 0.3980201482772827,
+      "dc_cov": 0.26347700128678564
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 6,
+      "method": "kv_w2",
+      "hlc_psnr": 13.244839290253976,
+      "lc_psnr": 14.098506082699124,
+      "derr": 0.6242563724517822,
+      "dc_cov": 0.5192434720406106
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 6,
+      "method": "kv_w5",
+      "hlc_psnr": 14.071150739124107,
+      "lc_psnr": 13.951671722425207,
+      "derr": 0.8950917720794678,
+      "dc_cov": 0.8217639778685555
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 6,
+      "method": "naive_overwrite",
+      "hlc_psnr": 13.90604671289182,
+      "lc_psnr": 13.794936316007878,
+      "derr": 1.260506272315979,
+      "dc_cov": 0.9482461502311086
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 6,
+      "method": "naive_kalman",
+      "hlc_psnr": 15.62994839314824,
+      "lc_psnr": 15.431910737743992,
+      "derr": 1.2886284589767456,
+      "dc_cov": 0.9466880991122956
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 6,
+      "method": "pa3dm",
+      "hlc_psnr": 16.991623027670006,
+      "lc_psnr": 17.004013796007982,
+      "derr": 0.5529903173446655,
+      "dc_cov": 0.9029651660588625
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 10,
+      "method": "open_loop",
+      "hlc_psnr": 11.989105489165617,
+      "lc_psnr": 13.30692645226234,
+      "derr": 0.3945324420928955,
+      "dc_cov": 0.26347700128678564
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 10,
+      "method": "kv_w2",
+      "hlc_psnr": 12.968828455255508,
+      "lc_psnr": 13.819347205767809,
+      "derr": 0.5984970331192017,
+      "dc_cov": 0.6194197556071199
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 10,
+      "method": "kv_w5",
+      "hlc_psnr": 12.917511563490052,
+      "lc_psnr": 13.142694288672573,
+      "derr": 1.0851600170135498,
+      "dc_cov": 0.6737682098959843
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 10,
+      "method": "naive_overwrite",
+      "hlc_psnr": 13.275008490462854,
+      "lc_psnr": 13.122645403917934,
+      "derr": 1.5070180892944336,
+      "dc_cov": 0.9571494494750646
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 10,
+      "method": "naive_kalman",
+      "hlc_psnr": 15.046122871681348,
+      "lc_psnr": 14.727433614582528,
+      "derr": 1.5402476787567139,
+      "dc_cov": 0.9562180674340123
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 10,
+      "method": "pa3dm",
+      "hlc_psnr": 16.08873004587931,
+      "lc_psnr": 16.102612456439832,
+      "derr": 0.5566484332084656,
+      "dc_cov": 0.9050144400580349
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 14,
+      "method": "open_loop",
+      "hlc_psnr": 11.45098383034809,
+      "lc_psnr": 12.770125568584161,
+      "derr": 0.41373884677886963,
+      "dc_cov": 0.26347700128678564
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 14,
+      "method": "kv_w2",
+      "hlc_psnr": 13.153805157554974,
+      "lc_psnr": 14.143719943438583,
+      "derr": 0.62416672706604,
+      "dc_cov": 0.9305549965434396
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 14,
+      "method": "kv_w5",
+      "hlc_psnr": 13.070330378317694,
+      "lc_psnr": 13.28619239043136,
+      "derr": 1.1936899423599243,
+      "dc_cov": 0.9996278019474095
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 14,
+      "method": "naive_overwrite",
+      "hlc_psnr": 12.624352533541215,
+      "lc_psnr": 12.548397187384442,
+      "derr": 1.947335958480835,
+      "dc_cov": 0.9860731360886404
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 14,
+      "method": "naive_kalman",
+      "hlc_psnr": 14.423903148563353,
+      "lc_psnr": 14.091424768457825,
+      "derr": 2.0275583267211914,
+      "dc_cov": 0.9817058471148334
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 14,
+      "method": "pa3dm",
+      "hlc_psnr": 15.72655701173913,
+      "lc_psnr": 15.701905657316724,
+      "derr": 0.5893476009368896,
+      "dc_cov": 0.925892512503343
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 18,
+      "method": "open_loop",
+      "hlc_psnr": 12.189697840382296,
+      "lc_psnr": 13.507062426833485,
+      "derr": 0.39188724756240845,
+      "dc_cov": 0.26347700128678564
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 18,
+      "method": "kv_w2",
+      "hlc_psnr": 12.761157669158795,
+      "lc_psnr": 13.680445276240839,
+      "derr": 0.5742800235748291,
+      "dc_cov": 0.5103679296097491
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 18,
+      "method": "kv_w5",
+      "hlc_psnr": 12.587123297984771,
+      "lc_psnr": 12.760383139005643,
+      "derr": 1.63736093044281,
+      "dc_cov": 0.8212591902139803
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 18,
+      "method": "naive_overwrite",
+      "hlc_psnr": 12.519831227277002,
+      "lc_psnr": 12.339411315019388,
+      "derr": 2.1675820350646973,
+      "dc_cov": 0.9885478102420537
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 18,
+      "method": "naive_kalman",
+      "hlc_psnr": 14.296653178413958,
+      "lc_psnr": 13.854804234139596,
+      "derr": 2.3374693393707275,
+      "dc_cov": 0.984160217069454
+    },
+    {
+      "scene": "OfficeLShape",
+      "gap": 18,
+      "method": "pa3dm",
+      "hlc_psnr": 15.430218795506168,
+      "lc_psnr": 15.383032536432314,
+      "derr": 0.600502610206604,
+      "dc_cov": 0.9275002467495603
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 2,
+      "method": "open_loop",
+      "hlc_psnr": 11.656482831815758,
+      "lc_psnr": 15.908955682389994,
+      "derr": 2.7831122875213623,
+      "dc_cov": 0.6285483122555271
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 2,
+      "method": "kv_w2",
+      "hlc_psnr": 15.524223512066675,
+      "lc_psnr": 18.82230429289359,
+      "derr": 10.575186729431152,
+      "dc_cov": 0.9593500543251651
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 2,
+      "method": "kv_w5",
+      "hlc_psnr": 17.264245668332276,
+      "lc_psnr": 20.419342231333633,
+      "derr": 12.212231636047363,
+      "dc_cov": 0.9905594066245987
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 2,
+      "method": "naive_overwrite",
+      "hlc_psnr": 15.06671600657777,
+      "lc_psnr": 18.190565253874485,
+      "derr": 12.584396362304688,
+      "dc_cov": 0.898224749351731
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 2,
+      "method": "naive_kalman",
+      "hlc_psnr": 15.385244321873412,
+      "lc_psnr": 18.86370576314101,
+      "derr": 12.53731632232666,
+      "dc_cov": 0.8957221913122535
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 2,
+      "method": "pa3dm",
+      "hlc_psnr": 12.540676619710531,
+      "lc_psnr": 16.673488911414353,
+      "derr": 3.6413705348968506,
+      "dc_cov": 0.7185987264164211
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 4,
+      "method": "open_loop",
+      "hlc_psnr": 12.312115906994368,
+      "lc_psnr": 16.556774188427482,
+      "derr": 2.7682011127471924,
+      "dc_cov": 0.6285483122555271
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 4,
+      "method": "kv_w2",
+      "hlc_psnr": 13.537707098662876,
+      "lc_psnr": 17.216432731658657,
+      "derr": 9.887962341308594,
+      "dc_cov": 0.8019015413687989
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 4,
+      "method": "kv_w5",
+      "hlc_psnr": 16.20272454196413,
+      "lc_psnr": 18.95531154454188,
+      "derr": 13.009834289550781,
+      "dc_cov": 0.9958395577211693
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 4,
+      "method": "naive_overwrite",
+      "hlc_psnr": 14.837719656792189,
+      "lc_psnr": 17.682894945364236,
+      "derr": 13.697272300720215,
+      "dc_cov": 0.9177460548041849
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 4,
+      "method": "naive_kalman",
+      "hlc_psnr": 15.134030311560593,
+      "lc_psnr": 18.439495287752855,
+      "derr": 13.621399879455566,
+      "dc_cov": 0.9156924143478562
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 4,
+      "method": "pa3dm",
+      "hlc_psnr": 12.987644898586556,
+      "lc_psnr": 17.007576828036296,
+      "derr": 3.737428903579712,
+      "dc_cov": 0.7249217323433518
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 6,
+      "method": "open_loop",
+      "hlc_psnr": 12.391211838428806,
+      "lc_psnr": 16.635143910210306,
+      "derr": 2.7781031131744385,
+      "dc_cov": 0.6285483122555271
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 6,
+      "method": "kv_w2",
+      "hlc_psnr": 13.020856530176646,
+      "lc_psnr": 16.80967666939417,
+      "derr": 8.57608413696289,
+      "dc_cov": 0.7588667299959071
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 6,
+      "method": "kv_w5",
+      "hlc_psnr": 14.484736645751802,
+      "lc_psnr": 17.65935638996569,
+      "derr": 13.146141052246094,
+      "dc_cov": 0.9093119087447488
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 6,
+      "method": "naive_overwrite",
+      "hlc_psnr": 14.659310023446533,
+      "lc_psnr": 17.431881053759298,
+      "derr": 14.342266082763672,
+      "dc_cov": 0.9251534328396815
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 6,
+      "method": "naive_kalman",
+      "hlc_psnr": 14.960450043625837,
+      "lc_psnr": 18.208167416403256,
+      "derr": 14.32051944732666,
+      "dc_cov": 0.924872430427705
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 6,
+      "method": "pa3dm",
+      "hlc_psnr": 13.23250105279275,
+      "lc_psnr": 17.210821462775638,
+      "derr": 3.7488675117492676,
+      "dc_cov": 0.7246127379716534
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 10,
+      "method": "open_loop",
+      "hlc_psnr": 12.451604152548244,
+      "lc_psnr": 16.694588025988196,
+      "derr": 2.7558836936950684,
+      "dc_cov": 0.6285483122555271
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 10,
+      "method": "kv_w2",
+      "hlc_psnr": 12.48428999322783,
+      "lc_psnr": 16.294681586201985,
+      "derr": 10.821281433105469,
+      "dc_cov": 0.8006224271553092
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 10,
+      "method": "kv_w5",
+      "hlc_psnr": 12.925223657230706,
+      "lc_psnr": 16.416428349440515,
+      "derr": 14.354915618896484,
+      "dc_cov": 0.8488430086153852
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 10,
+      "method": "naive_overwrite",
+      "hlc_psnr": 13.916200936670702,
+      "lc_psnr": 16.7508211341282,
+      "derr": 15.81350040435791,
+      "dc_cov": 0.9373658424920113
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 10,
+      "method": "naive_kalman",
+      "hlc_psnr": 14.082316468468914,
+      "lc_psnr": 17.370120764822733,
+      "derr": 15.807120323181152,
+      "dc_cov": 0.9359158235093319
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 10,
+      "method": "pa3dm",
+      "hlc_psnr": 13.270566737882323,
+      "lc_psnr": 17.143618013722033,
+      "derr": 3.7545063495635986,
+      "dc_cov": 0.7231759244857645
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 14,
+      "method": "open_loop",
+      "hlc_psnr": 12.156192140904132,
+      "lc_psnr": 16.4033061487654,
+      "derr": 2.7258119583129883,
+      "dc_cov": 0.6285483122555271
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 14,
+      "method": "kv_w2",
+      "hlc_psnr": 12.192399578533703,
+      "lc_psnr": 15.903179271999397,
+      "derr": 11.777938842773438,
+      "dc_cov": 0.9662799796091212
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 14,
+      "method": "kv_w5",
+      "hlc_psnr": 12.86389110728676,
+      "lc_psnr": 16.191900883420285,
+      "derr": 15.810029983520508,
+      "dc_cov": 0.9997898120596215
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 14,
+      "method": "naive_overwrite",
+      "hlc_psnr": 13.362445560276218,
+      "lc_psnr": 16.194900302129447,
+      "derr": 17.467445373535156,
+      "dc_cov": 0.9707815297829698
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 14,
+      "method": "naive_kalman",
+      "hlc_psnr": 13.92384884781261,
+      "lc_psnr": 17.09646482563175,
+      "derr": 17.42231559753418,
+      "dc_cov": 0.9628058176639813
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 14,
+      "method": "pa3dm",
+      "hlc_psnr": 12.872625770086119,
+      "lc_psnr": 16.758079294708562,
+      "derr": 3.8263795375823975,
+      "dc_cov": 0.7355265288404427
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 18,
+      "method": "open_loop",
+      "hlc_psnr": 12.510874599259985,
+      "lc_psnr": 16.752928528083714,
+      "derr": 2.761631965637207,
+      "dc_cov": 0.6285483122555271
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 18,
+      "method": "kv_w2",
+      "hlc_psnr": 11.576450820524418,
+      "lc_psnr": 15.452938380813846,
+      "derr": 8.523601531982422,
+      "dc_cov": 0.7552505993671326
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 18,
+      "method": "kv_w5",
+      "hlc_psnr": 12.669829278322094,
+      "lc_psnr": 15.966929640191909,
+      "derr": 15.798319816589355,
+      "dc_cov": 0.9239502921075153
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 18,
+      "method": "naive_overwrite",
+      "hlc_psnr": 13.310136862778494,
+      "lc_psnr": 16.09363209033315,
+      "derr": 18.54036521911621,
+      "dc_cov": 0.9808182977579059
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 18,
+      "method": "naive_kalman",
+      "hlc_psnr": 13.796076260115388,
+      "lc_psnr": 16.923007721170823,
+      "derr": 18.48670768737793,
+      "dc_cov": 0.9737885310454887
+    },
+    {
+      "scene": "StreetCanyon",
+      "gap": 18,
+      "method": "pa3dm",
+      "hlc_psnr": 13.193069541008583,
+      "lc_psnr": 17.04877749334594,
+      "derr": 3.8831722736358643,
+      "dc_cov": 0.7371074744440036
+    }
+  ]
+}

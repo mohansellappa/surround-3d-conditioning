@@ -1,0 +1,12 @@
+# Core CPU benchmarks & figure generation
+numpy>=1.24
+scipy>=1.10
+pillow>=9.5
+matplotlib>=3.7
+
+# Optional GPU / Kaggle neural validation dependencies
+# torch>=2.1
+# diffusers>=0.28
+# transformers>=4.42
+# accelerate>=0.30
+# lpips>=0.1.4

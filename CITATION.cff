@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "Persistent 3D Conditioning for 360-Degree Video Generation: SO-PCS and PA-3DM"
+message: "If you use this code, benchmarks, or experimental logs, please cite this repository and the associated preprints."
+type: software
+authors:
+  - family-names: Gounder
+    given-names: Mohan Sellappa
+    affiliation: "Department of Computer Science, College of Computer Science and Information Technology, King Faisal University, Al Hofuf, Saudi Arabia"
+    email: mgounder@kfu.edu.sa
+year: 2026
+license: MIT
+repository-code: "https://github.com/mohansellappa/surround-3d-conditioning"
+url: "https://github.com/mohansellappa/surround-3d-conditioning"
+keywords:
+  - 360-degree video generation
+  - persistent 3D conditioning
+  - point-cloud sparsification
+  - equirectangular projection
+  - closed-loop 3D memory
+  - surfel fusion
+  - provenance tracking
+  - Surround
