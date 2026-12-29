@@ -271,8 +271,8 @@ def make_fig4_qualitative():
             if dcc_suf is not None:
                 val = float(data[f"{sname}_{dcc_suf}"][0])
                 ax.text(0.97, 0.05, f"{val:.3f}", transform=ax.transAxes,
-                        ha="right", va="bottom", fontsize=5.6, color="white",
-                        bbox=dict(boxstyle="round,pad=0.14", fc="black", alpha=0.68, lw=0))
+                        ha="right", va="bottom", fontsize=5.6, color="#111111",
+                        bbox=dict(boxstyle="round,pad=0.14", fc="#f7f7f7", alpha=0.90, lw=0))
             for sp in ax.spines.values():
                 sp.set_edgecolor("#d55e00" if clbl == "SO-PCS-Geo" else "#555")
                 sp.set_linewidth(1.1 if clbl == "SO-PCS-Geo" else 0.4)

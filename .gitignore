@@ -11,9 +11,9 @@ venv/
 *.tgz
 *.tar.gz
 
-# Compiled manuscript PDFs (keep .tex, .bib, and figures/ only)
-so-pcs/paper/main.pdf
-pa-3dm/paper/main.pdf
+# Manuscript files (kept private locally, not published in code repo)
+so-pcs/paper/
+pa-3dm/paper/
 
 # LaTeX build intermediates
 *.aux
