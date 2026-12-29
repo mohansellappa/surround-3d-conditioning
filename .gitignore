@@ -11,7 +11,11 @@ venv/
 *.tgz
 *.tar.gz
 
-# LaTeX build intermediates (keep .tex, .bib, figures/, and final main.pdf)
+# Compiled manuscript PDFs (keep .tex, .bib, and figures/ only)
+so-pcs/paper/main.pdf
+pa-3dm/paper/main.pdf
+
+# LaTeX build intermediates
 *.aux
 *.log
 *.out
